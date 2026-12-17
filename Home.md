@@ -53,6 +53,6 @@ What it does not do yet, from the README:
 - README: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md)
 - Changes: [CHANGELOG.md](https://github.com/TheChaseFiore/cielo/blob/main/CHANGELOG.md)
 - Security reports: [SECURITY.md](https://github.com/TheChaseFiore/cielo/blob/main/SECURITY.md) (privately)
-- Licence: Mozilla Public License 2.0
+- Licence: GNU Affero General Public License 3.0 or later from the first release; source published before the change stays under the Mozilla Public License 2.0. Commercial licences: [COMMERCIAL.md](https://github.com/TheChaseFiore/cielo/blob/main/COMMERCIAL.md)
 
 Draws on: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md), [CHANGELOG.md](https://github.com/TheChaseFiore/cielo/blob/main/CHANGELOG.md).

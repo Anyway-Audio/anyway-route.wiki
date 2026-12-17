@@ -13,7 +13,7 @@ What has been run, and what has not: [docs/hardware-test-results.md](https://git
 
 ## Contributing
 
-Read [CONTRIBUTING.md](https://github.com/TheChaseFiore/cielo/blob/main/CONTRIBUTING.md). It covers the licence (MPL 2.0), signing commits off, not copying code from closed or differently licensed patching products, using only documentation addresses in text and tests, and the checks to run before a pull request.
+Read [CONTRIBUTING.md](https://github.com/TheChaseFiore/cielo/blob/main/CONTRIBUTING.md). It covers the licence (AGPL-3.0-or-later), the contributor licence agreement ([CLA.md](https://github.com/TheChaseFiore/cielo/blob/main/CLA.md), signed once by adding your GitHub login to `CLA-SIGNATURES`), signing commits off, not copying code from closed or differently licensed patching products, using only documentation addresses in text and tests, and the checks to run before a pull request.
 
 How releases are made: [docs/RELEASING.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/RELEASING.md).
 
