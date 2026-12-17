@@ -1,0 +1,1 @@
+This wiki is a guide. The repository is the source of truth: if they disagree, the [README](https://github.com/TheChaseFiore/cielo/blob/main/README.md) and [docs](https://github.com/TheChaseFiore/cielo/tree/main/docs) are right. Cielo is licensed under the Mozilla Public License 2.0.

@@ -1,1 +1,58 @@
-Welcome to the cielo wiki!
+# Cielo
+
+Cielo is an open way to patch audio between AES67 devices and have the patch stay put.
+
+AES67 says how audio is carried over a network. It does not say how a receiver is told what to listen to, or that it should remember. In practice that part comes from a closed product. Cielo is the open version of it.
+
+## What it is made of
+
+- **An engine** that runs in every endpoint. It holds that endpoint's subscriptions, stores them in a patch file, and gets each stream back by itself after a restart or a pulled cable, with no controller running.
+- **A controller app** (working name Limoncielo). It does not exist yet.
+- **A written definition** of the behaviour, with a conformance test. Planned, not written yet.
+
+Control is AES70 throughout. Any AES70 controller can patch a Cielo engine.
+
+## Status: alpha
+
+**The engine runs. The controller app does not exist yet.** The `cielo` program receives AES67 streams and plays them to one sound device (not yet checked by ear), sends streams from one sound input device, is patched over AES70, remembers the patch in a file and brings each stream back after a restart.
+
+What it does not do yet, from the README:
+
+- It sends only from a sound device's input. Sending from the Mac sound card comes later.
+- Sending has not been run against hardware yet.
+- A subscription can store a second (redundant) path, but only the first is played.
+- Following a stream to a replaced unit by the sender's identity is designed but not live. Today it follows a stream by its name.
+- It runs on macOS and Linux. Its core builds on Windows, iOS and Android, but the program has not been run there.
+- It has been run against one hardware sender briefly, on one small network, on a Mac. It has never been run on Linux against a real device.
+- Some AES70 details are Cielo's own choices and may change.
+
+**Trust: nothing on the network is checked.** There is no login. Anyone on the network can patch the engine over AES70, announce a stream, or send one. Run it only on a network you trust.
+
+## What it will and will not do
+
+- It will route audio between endpoints that run the engine, and receive from AES67 senders; only one Dante device in AES67 mode has been tried.
+- It will not control Dante devices. Pointing a Dante receiver at a stream still needs Dante Controller.
+- It is not a replacement for an installed Dante system. It is a way to add open endpoints beside one.
+
+## Where to go
+
+| I want to... | Page |
+|---|---|
+| Build it and run it once | [Getting started](Getting-started) |
+| Write or understand a patch file | [Write a patch file](Write-a-patch-file) |
+| Run the engine | [Run the engine](Run-the-engine) |
+| Patch it from a controller | [Control it over AES70](Control-it-over-AES70) |
+| Fix a problem | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
+| Learn the words | [Concepts](Concepts) |
+| See the other two projects | [How the three fit together](How-the-three-fit-together) |
+| Help | [Contributing and help wanted](Contributing-and-help-wanted) |
+
+## Links
+
+- Repository: <https://github.com/TheChaseFiore/cielo>
+- README: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md)
+- Changes: [CHANGELOG.md](https://github.com/TheChaseFiore/cielo/blob/main/CHANGELOG.md)
+- Security reports: [SECURITY.md](https://github.com/TheChaseFiore/cielo/blob/main/SECURITY.md) (privately)
+- Licence: Mozilla Public License 2.0
+
+Draws on: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md), [CHANGELOG.md](https://github.com/TheChaseFiore/cielo/blob/main/CHANGELOG.md).
