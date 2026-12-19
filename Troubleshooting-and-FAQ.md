@@ -1,12 +1,12 @@
 # Troubleshooting and FAQ
 
-Cielo has no separate troubleshooting document. This page collects what the README, the AES70 notes and the patch-file notes say. For anything about the audio, the clock or the firewall, see the [Paradiso wiki](https://github.com/TheChaseFiore/paradiso/wiki): Cielo is built on it.
+Anyway Route has no separate troubleshooting document. This page collects what the README, the AES70 notes and the patch-file notes say. For anything about the audio, the clock or the firewall, see the [Anyway Stream wiki](https://github.com/Anyway-Audio/anyway-stream/wiki): Anyway Route is built on it.
 
 ## The engine will not start
 
 - **"A second engine on the same patch file."** The store is locked. Stop the other engine, or use `--patch` for a different file. A leftover `patch.toml.lock` may be deleted when no engine runs.
 - **The AES70 port is in use.** Pick another with `--port`.
-- **It starts with an empty patch.** The file could not be read: it is damaged, it was written by a newer Cielo, or it contradicts itself (two subscriptions on one output, a repeated id, a channel of 0, two sends with one group). The history says why. It never saves over such a file. Fix the file, or move it aside.
+- **It starts with an empty patch.** The file could not be read: it is damaged, it was written by a newer Anyway Route, or it contradicts itself (two subscriptions on one output, a repeated id, a channel of 0, two sends with one group). The history says why. It never saves over such a file. Fix the file, or move it aside.
 
 ## A subscription says "missing"
 
@@ -27,11 +27,11 @@ Two sources on the network carry the same stream name. The engine stays with the
 
 ## Audio drops out
 
-A gap in which audio was not played for 20 ms or more is written to the history as a `dropout:` line. The counters (`scripts/bench.py ADDR counters`) show received, lost and dropouts. What has been run is listed in [docs/hardware-test-results.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/hardware-test-results.md). For network causes (multicast, IGMP, switches, Wi-Fi), see the Paradiso wiki's troubleshooting page.
+A gap in which audio was not played for 20 ms or more is written to the history as a `dropout:` line. The counters (`scripts/bench.py ADDR counters`) show received, lost and dropouts. What has been run is listed in [docs/hardware-test-results.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/hardware-test-results.md). For network causes (multicast, IGMP, switches, Wi-Fi), see the Anyway Stream wiki's troubleshooting page.
 
 ## Can I use Dante Controller?
 
-Not to patch Cielo. Cielo is patched over AES70. Cielo does not control Dante devices: pointing a Dante receiver at a stream still needs Dante Controller.
+Not to patch Anyway Route. Anyway Route is patched over AES70. Anyway Route does not control Dante devices: pointing a Dante receiver at a stream still needs Dante Controller.
 
 ## Which controller can patch it?
 
@@ -39,10 +39,10 @@ Any AES70 controller, in principle. In practice only the repository's `scripts/b
 
 ## Is it secure?
 
-No login, and nothing on the network is checked. Run it only on a trusted network. Report a vulnerability privately, as [SECURITY.md](https://github.com/TheChaseFiore/cielo/blob/main/SECURITY.md) says.
+No login, and nothing on the network is checked. Run it only on a trusted network. Report a vulnerability privately, as [SECURITY.md](https://github.com/Anyway-Audio/anyway-route/blob/main/SECURITY.md) says.
 
 ## Can I downgrade?
 
-A patch file saved by this version is version 2. A Cielo that only knows version 1 cannot read it. Stop Cielo and copy `patch.toml.v1` over `patch.toml`. Whatever was added since is lost. See [Write a patch file](Write-a-patch-file).
+A patch file saved by this version is version 2. An Anyway Route that only knows version 1 cannot read it. Stop Anyway Route and copy `patch.toml.v1` over `patch.toml`. Whatever was added since is lost. See [Write a patch file](Write-a-patch-file).
 
-Draws on: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md), [docs/aes70.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/aes70.md), [docs/patch-file.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/patch-file.md), [docs/hardware-test-results.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/hardware-test-results.md).
+Draws on: [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md), [docs/aes70.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/aes70.md), [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md), [docs/hardware-test-results.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/hardware-test-results.md).

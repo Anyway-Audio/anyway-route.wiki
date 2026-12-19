@@ -1,6 +1,6 @@
 # Getting started
 
-The shortest working example on one machine: build the engine, start it, and look at it. Cielo is built from the repository. It is not published on crates.io.
+The shortest working example on one machine: build the engine, start it, and look at it. Anyway Route is built from the repository. It is not published on crates.io.
 
 ## What you need
 
@@ -13,16 +13,16 @@ The shortest working example on one machine: build the engine, start it, and loo
 ## Build
 
 ```
-git clone https://github.com/TheChaseFiore/cielo && cd cielo
-cargo build --release -p cielo-cli
+git clone https://github.com/Anyway-Audio/anyway-route && cd anyway-route
+cargo build --release -p anyway-route-cli
 ```
 
-This makes `target/release/cielo`.
+This makes `target/release/anyway-route`.
 
 ## See the sound devices
 
 ```
-target/release/cielo devices
+target/release/anyway-route devices
 ```
 
 It lists the output and input devices.
@@ -30,7 +30,7 @@ It lists the output and input devices.
 ## Start the engine
 
 ```
-target/release/cielo run --interface 192.0.2.10
+target/release/anyway-route run --interface 192.0.2.10
 ```
 
 Use your interface's address in place of 192.0.2.10. On a new patch, the engine:
@@ -52,11 +52,13 @@ scripts/bench.py 192.0.2.10 add "Stage box" 1:1 2:2
 scripts/bench.py 192.0.2.10 states
 ```
 
-Stop the sender and the line `[1] missing` appears within a few seconds. Start it and the stream is back. Restart `cielo run` and it plays again with no further command.
+Stop the sender and the line `[1] missing` appears within a few seconds. Start it and the stream is back. Restart `anyway-route run` and it plays again with no further command.
 
 ## Know before you go
 
 - The engine has never been run on Linux against real hardware. A report is welcome: see [Contributing and help wanted](Contributing-and-help-wanted).
 - With a send enabled it may serve a PTP clock. See [Run the engine](Run-the-engine) before running it on a network with live gear.
 
-Draws on: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md) ("State", "Try it"), [docs/patch-file.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/patch-file.md).
+Where the `anyway` command is installed, `anyway route devices` and `anyway route run ...` run the same program. Upgrading from Cielo: see the [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md), under "Renamed".
+
+Draws on: [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md) ("State", "Try it"), [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).

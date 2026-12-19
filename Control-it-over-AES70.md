@@ -1,16 +1,16 @@
 # Control it over AES70
 
-Cielo is patched over AES70 (OCA). A controller connects to the engine, sees its outputs and inputs, adds, changes and removes the streams it receives, and makes, changes and removes the streams it sends. Every change is saved in the patch file before the controller is answered.
+Anyway Route is patched over AES70 (OCA). A controller connects to the engine, sees its outputs and inputs, adds, changes and removes the streams it receives, and makes, changes and removes the streams it sends. Every change is saved in the patch file before the controller is answered.
 
 ## Connecting
 
-The engine serves OCP.1 over TCP on port **65000**, unless started with `--port`. It listens on the interface address you gave. **It does not announce itself on the network yet**, so `oca browse`-style discovery will not find it. Give the controller the engine's address and port.
+The engine serves OCP.1 over TCP on port **65000**, unless started with `--port`. It listens on the interface address you gave. **It does not announce itself on the network yet**, so `anyway-control browse`-style discovery will not find it. Give the controller the engine's address and port.
 
 **There is no login.** Anyone who can reach that port can see and change the patch. Keep the engine on a network you trust. Authenticated control is planned for later.
 
 ## Which controllers have been tried
 
-Every patch so far was made with the repository's `scripts/bench.py`, which uses AES70py, plus one hand-written OCP.1 command. **No other AES70 controller has patched the engine.** If yours cannot see its endpoints, or a command is refused, that is a useful report. It has not been written down that Primo Mobile's `oca` tool works against it either.
+Every patch so far was made with the repository's `scripts/bench.py`, which uses AES70py, plus one hand-written OCP.1 command. **No other AES70 controller has patched the engine.** If yours cannot see its endpoints, or a command is refused, that is a useful report. It has not been written down that Anyway Control's `anyway-control` tool works against it either.
 
 ## With the bench script
 
@@ -34,7 +34,7 @@ scripts/bench.py 192.0.2.10 history 20
 | 4 | SubscriptionManager | OcaSubscriptionManager | Subscriptions to change notifications |
 | 100 | (empty) | OcaBlock | The two objects below |
 | 4096 | Streams | OcaMediaTransportApplication | The subscriptions as input endpoints, the sends as output endpoints, the outputs and inputs as ports |
-| 4097 | Cielo | CieloSubscriptions (an extension) | Fine states, device states, receive counts, the history |
+| 4097 | Anyway Route | AnywayRouteSubscriptions (an extension) | Fine states, device states, receive counts, the history |
 
 **Find objects by role in the root block**, not by number. The root block's own role is empty.
 
@@ -60,13 +60,13 @@ scripts/bench.py 192.0.2.10 history 20
 
 The extension object has finer states: disabled, missing, found, receiving, conflict, format mismatch, no output device, no outputs.
 
-## The Cielo extension
+## The Anyway Route extension
 
-`CieloSubscriptions` carries what the standard class has no place for: `GetStates`, `GetHistory`, `GetSendStates`, `GetDeviceStates`, `RepickSendGroup`, `GetCounters`, and events for changes. Its class ID is Cielo's own choice and is listed as **provisional** at the end of [docs/aes70.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/aes70.md). It may change.
+`AnywayRouteSubscriptions` carries what the standard class has no place for: `GetStates`, `GetHistory`, `GetSendStates`, `GetDeviceStates`, `RepickSendGroup`, `GetCounters`, and events for changes. Its class ID is Anyway Route's own choice and is listed as **provisional** at the end of [docs/aes70.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/aes70.md). It may change.
 
 ## Notes on sends
 
 - A send's address is picked by the engine, and does not change by itself. If another origin announces a stream at that address, the send stops and reads conflict. Use `RepickSendGroup` to give it a new one.
 - A send is refused on a link that is not wired unless the engine was started with `--send-on-wifi`.
 
-Draws on: [docs/aes70.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/aes70.md), [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md), [docs/hardware-test-results.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/hardware-test-results.md).
+Draws on: [docs/aes70.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/aes70.md), [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md), [docs/hardware-test-results.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/hardware-test-results.md).

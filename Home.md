@@ -1,8 +1,8 @@
-# Cielo
+# Anyway Route
 
-Cielo is an open way to patch audio between AES67 devices and have the patch stay put.
+Anyway Route is an open way to patch audio between AES67 devices and have the patch stay put.
 
-AES67 says how audio is carried over a network. It does not say how a receiver is told what to listen to, or that it should remember. In practice that part comes from a closed product. Cielo is the open version of it.
+AES67 says how audio is carried over a network. It does not say how a receiver is told what to listen to, or that it should remember. In practice that part comes from a closed product. Anyway Route is the open version of it. It is part of Anyway Audio, and was called Cielo until it was renamed.
 
 ## What it is made of
 
@@ -10,21 +10,23 @@ AES67 says how audio is carried over a network. It does not say how a receiver i
 - **A controller app** (working name Limoncielo). It does not exist yet.
 - **A written definition** of the behaviour, with a conformance test. Planned, not written yet.
 
-Control is AES70 throughout. Any AES70 controller can patch a Cielo engine.
+Control is AES70 throughout. Any AES70 controller can patch an Anyway Route engine.
 
 ## Status: alpha
 
-**The engine runs. The controller app does not exist yet.** The `cielo` program receives AES67 streams and plays them to one sound device (not yet checked by ear), sends streams from one sound input device, is patched over AES70, remembers the patch in a file and brings each stream back after a restart.
+**The engine runs. The controller app does not exist yet.** The `anyway-route` program receives AES67 streams and plays them to one sound device (not yet checked by ear), sends streams from one sound input device, is patched over AES70, remembers the patch in a file and brings each stream back after a restart.
 
 What it does not do yet, from the README:
 
 - It sends only from a sound device's input. Sending from the Mac sound card comes later.
 - Sending has not been run against hardware yet.
-- A subscription can store a second (redundant) path, but only the first is played.
+- A subscription can have a second path (SMPTE ST 2022-7, a stream sent twice): the engine receives both and plays them as one stream. This has been tested on loopback only, not yet against a hardware sender or on two real networks.
 - Following a stream to a replaced unit by the sender's identity is designed but not live. Today it follows a stream by its name.
 - It runs on macOS and Linux. Its core builds on Windows, iOS and Android, but the program has not been run there.
-- It has been run against one hardware sender briefly, on one small network, on a Mac. It has never been run on Linux against a real device.
-- Some AES70 details are Cielo's own choices and may change.
+- It has been run against one hardware sender on a small network, for an hour at the longest, on a Mac. It has never been run on Linux against a real device.
+- Some AES70 details are Anyway Route's own choices and may change.
+
+**In development, not on the default branch and not released:** the `page-engine` branch (a draft pull request) has the engine serve a routing web page, on port 8080, and the device core's AES70 over WebSocket, on port 65001. Nothing in this wiki describes them yet; the pages follow the `main` branch.
 
 **Trust: nothing on the network is checked.** There is no login. Anyone on the network can patch the engine over AES70, announce a stream, or send one. Run it only on a network you trust.
 
@@ -49,10 +51,11 @@ What it does not do yet, from the README:
 
 ## Links
 
-- Repository: <https://github.com/TheChaseFiore/cielo>
-- README: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md)
-- Changes: [CHANGELOG.md](https://github.com/TheChaseFiore/cielo/blob/main/CHANGELOG.md)
-- Security reports: [SECURITY.md](https://github.com/TheChaseFiore/cielo/blob/main/SECURITY.md) (privately)
-- Licence: GNU Affero General Public License 3.0 or later from the first release; source published before the change stays under the Mozilla Public License 2.0. Commercial licences: [COMMERCIAL.md](https://github.com/TheChaseFiore/cielo/blob/main/COMMERCIAL.md)
+- Repository: <https://github.com/Anyway-Audio/anyway-route>
+- README: [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md)
+- Reference docs: [docs/](https://github.com/Anyway-Audio/anyway-route/tree/main/docs)
+- Changes: [CHANGELOG.md](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md)
+- Security reports: [SECURITY.md](https://github.com/Anyway-Audio/anyway-route/blob/main/SECURITY.md) (privately)
+- Licence: GNU Affero General Public License 3.0 or later from the first release; source published before the change stays under the Mozilla Public License 2.0. Commercial licences: [COMMERCIAL.md](https://github.com/Anyway-Audio/anyway-route/blob/main/COMMERCIAL.md)
 
-Draws on: [README.md](https://github.com/TheChaseFiore/cielo/blob/main/README.md), [CHANGELOG.md](https://github.com/TheChaseFiore/cielo/blob/main/CHANGELOG.md).
+Draws on: [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md), [CHANGELOG.md](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md).

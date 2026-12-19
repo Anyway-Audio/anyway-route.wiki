@@ -1,4 +1,4 @@
-**[Cielo](Home)**
+**[Anyway Route](Home)**
 
 - [Home](Home)
 - [Getting started](Getting-started)
@@ -21,4 +21,4 @@
 **Project**
 
 - [Contributing and help wanted](Contributing-and-help-wanted)
-- [Repository](https://github.com/TheChaseFiore/cielo)
+- [Repository](https://github.com/Anyway-Audio/anyway-route)

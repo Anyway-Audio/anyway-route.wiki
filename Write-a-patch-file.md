@@ -1,16 +1,16 @@
 # Write a patch file
 
-Cielo remembers what it receives and what it sends in one TOML file, `patch.toml`. Normally Cielo writes it for you: you patch over AES70 and every change is saved. You can also write or edit one by hand.
+Anyway Route remembers what it receives and what it sends in one TOML file, `patch.toml`. Normally Anyway Route writes it for you: you patch over AES70 and every change is saved. You can also write or edit one by hand.
 
 ## Rules
 
-- **Edit only with Cielo stopped.** The engine reads the file once, at start. Changes made while it runs are not noticed, and the next save replaces them.
+- **Edit only with Anyway Route stopped.** The engine reads the file once, at start. Changes made while it runs are not noticed, and the next save replaces them.
 - **One engine to a file.** A second engine on the same patch file refuses to start.
 - Each save writes a temporary file, copies the current file to `patch.toml.previous`, then renames the temporary over `patch.toml`.
 - Channel, output and input numbers start at **1**.
 - If the file cannot be read, the engine starts with an empty patch, says why in its history, and never saves over the bad file.
 - The version is **2**. A version 1 file (receiving only) is read and migrated at the next save, which keeps the exact old bytes as `patch.toml.v1`. A file with a version above 2 is refused.
-- A Cielo that only knows version 1 cannot read version 2. To go back, stop Cielo and copy `patch.toml.v1` over `patch.toml`. Whatever was added since is lost.
+- An Anyway Route that only knows version 1 cannot read version 2. To go back, stop Anyway Route and copy `patch.toml.v1` over `patch.toml`. Whatever was added since is lost.
 
 ## An example
 
@@ -84,7 +84,8 @@ This is the repository's own example, trimmed to one subscription.
 | `name` | The stream's session name (SDP `s=` line), matched exactly |
 | `enabled` | Whether the engine should receive it |
 | `[[subscription.map]]` | One `output` and `channel` per entry: stream channel plays on that output. An output appears in only one subscription |
-| `[[subscription.path]]` | One or two paths. The engine runs the first. `sdp` is the last known description |
+| `redundant_set` | 0 = none. Subscriptions sharing a number are one redundant stream (ST 2022-7) |
+| `[[subscription.path]]` | One or two paths (two for a redundant stream: the engine receives both and plays them as one). `sdp` is the last known description |
 
 **`[[send]]`** (at most 16): a stream the engine sends from the input device.
 
@@ -92,11 +93,11 @@ This is the repository's own example, trimmed to one subscription.
 |---|---|
 | `uid`, `session_id` | Made once, never changed. Unique |
 | `name` | The stream's session name. Unique |
-| `group`, `port` | An IPv4 multicast group in 239.69.0.1 to 239.69.255.254, unique, and a UDP port (Cielo makes it 5004) |
+| `group`, `port` | An IPv4 multicast group in 239.69.0.1 to 239.69.255.254, unique, and a UDP port (Anyway Route makes it 5004) |
 | `sources` | The inputs the stream carries, 1 to 8, in channel order |
 | `[send.format]` | `encoding` ("L24"), `sample_rate` (48000) and `frames_per_packet` (48, which is 1 ms) |
 
-A fuller table of every field and rule is in [docs/patch-file.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/patch-file.md).
+A fuller table of every field and rule is in [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).
 
 ## Limits that refuse a file
 
@@ -110,4 +111,4 @@ A store that has never had a send gets one, taking inputs 1 and 2 (or 1, if the 
 
 Version 2 will be frozen from the first beta, and the repository's tests already hold it to that. That means field names, types and meaning, the refusal rules and the file layout do not change within version 2. New optional fields may be added. Version 3 would only come when something cannot be added that way.
 
-Draws on: [docs/patch-file.md](https://github.com/TheChaseFiore/cielo/blob/main/docs/patch-file.md).
+Draws on: [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).
