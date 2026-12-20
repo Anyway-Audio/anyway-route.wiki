@@ -1,6 +1,6 @@
 # Build from source
 
-The shortest working example on one machine: build the engine, start it, and look at it. Anyway Route is built from the repository. It is not published on crates.io.
+The shortest working example on one machine: build the engine, start it, and look at it. Anyway Route is built from the repository here, or from crates.io (below).
 
 ## What you need
 
@@ -10,7 +10,15 @@ The shortest working example on one machine: build the engine, start it, and loo
 - On macOS, Xcode's command line tools.
 - A network interface, and its IPv4 address. Wired is best.
 
-## Build
+## From crates.io (developers)
+
+```
+cargo install anyway-route-cli --version 0.1.0-alpha.3 --locked
+```
+
+The crate is `anyway-route-cli`; the program it installs is `anyway-route`, in `~/.cargo/bin`. It needs what is listed above (Debian, Ubuntu and Raspberry Pi OS: `sudo apt install build-essential pkg-config libasound2-dev`). It installs the program only, not the service files of the install script. In the commands below, use `anyway-route` in place of `target/release/anyway-route`.
+
+## Build from the repository
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-route && cd anyway-route
