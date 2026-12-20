@@ -52,7 +52,18 @@ sudo apt install anyway-route
 
 To check the key first: `gpg --show-keys /etc/apt/keyrings/anyway-archive-keyring.gpg` shows the fingerprint `E013 795F 7B52 6971 474A  F4A6 93A2 C6F3 F159 C694` (`gpg` prints it without the spaces). Its routing page's address: `journalctl --user -u anyway-route -o cat | grep 'web:'` (if that shows nothing yet, wait a few seconds; or open `http://<this computer's name>.local:8080/`, which the install printed).
 
-Use one of the two, the install line or apt, not both: to switch, first remove the one you have (below).
+### Or with dnf
+
+On Fedora, RHEL 9, AlmaLinux 9 or Rocky Linux 9, instead of the install line: a package from the Fedora COPR repository, which updates with `dnf upgrade` and starts as your service from boot (`sudo` asks for your password). On RHEL, AlmaLinux and Rocky Linux, first `sudo dnf install 'dnf-command(copr)'`. It uses the sound device, not the Anyway Route sound card below: for the card, use the install line.
+
+```
+sudo dnf copr enable anyway-audio/anyway-route
+sudo dnf install anyway-route
+```
+
+Its routing page's address: `journalctl --user -u anyway-route -o cat | grep 'web:'`.
+
+Use one of these, the install line, apt or dnf, not more than one: to switch, first remove the one you have (below).
 
 ## 2. Check it is running
 
@@ -64,10 +75,11 @@ Next: [Your first route](Your-first-route).
 
 ## Update or remove
 
-- **Update:** run the install line of step 1 again (apt: `sudo apt update && sudo apt upgrade`).
+- **Update:** run the install line of step 1 again (apt: `sudo apt update && sudo apt upgrade`; dnf: `sudo dnf upgrade`).
 - **See what it is doing:** `journalctl --user -u anyway-route -e`
 - **Stop it / start it:** `systemctl --user stop anyway-route` / `systemctl --user start anyway-route`
 - **Remove it (apt):** `sudo apt remove anyway-route`
+- **Remove it (dnf):** `sudo dnf remove anyway-route`
 - **Remove it (install line):**
 
   ```

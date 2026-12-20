@@ -13,7 +13,7 @@ The shortest working example on one machine: build the engine, start it, and loo
 ## From crates.io (developers)
 
 ```
-cargo install anyway-route-cli --version 0.1.0-alpha.3 --locked
+cargo install anyway-route-cli --version 0.1.0-alpha.4 --locked
 ```
 
 The crate is `anyway-route-cli`; the program it installs is `anyway-route`, in `~/.cargo/bin`. It needs what is listed above (Debian, Ubuntu and Raspberry Pi OS: `sudo apt install build-essential pkg-config libasound2-dev`). It installs the program only, not the service files of the install script. In the commands below, use `anyway-route` in place of `target/release/anyway-route`.
