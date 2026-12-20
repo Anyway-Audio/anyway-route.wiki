@@ -2,6 +2,12 @@
 
 - [Home](Home)
 - [Getting started](Getting-started)
+  - [Raspberry Pi](Install-on-a-Raspberry-Pi)
+  - [Linux](Install-on-Linux)
+  - [Mac](Install-on-a-Mac)
+  - [Windows](Install-on-Windows)
+  - [Your first route](Your-first-route)
+- [Build from source](Build-from-source)
 
 **How-to**
 

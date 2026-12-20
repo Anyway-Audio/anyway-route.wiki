@@ -26,7 +26,7 @@ What it does not do yet, from the README:
 - It has been run against one hardware sender on a small network, for an hour at the longest, on a Mac. It has never been run on Linux against a real device.
 - Some AES70 details are Anyway Route's own choices and may change.
 
-**In development, not on the default branch and not released:** the `page-engine` branch (a draft pull request) has the engine serve a routing web page, on port 8080, and the device core's AES70 over WebSocket, on port 65001. Nothing in this wiki describes them yet; the pages follow the `main` branch.
+**In development, not on the default branch and not released:** the `page-engine` branch (a draft pull request) has the engine serve a routing web page, on port 8080, and the device core's AES70 over WebSocket, on port 65001. The [Getting started](Getting-started) guides describe installing that version as a user; they work from its first release (0.1.0-alpha.1), which is being prepared. The other pages follow the `main` branch.
 
 **Trust: nothing on the network is checked.** There is no login. Anyone on the network can patch the engine over AES70, announce a stream, or send one. Run it only on a network you trust.
 
@@ -40,7 +40,8 @@ What it does not do yet, from the README:
 
 | I want to... | Page |
 |---|---|
-| Build it and run it once | [Getting started](Getting-started) |
+| **Install it and make a route** (Raspberry Pi, Linux, Mac, Windows) | [Getting started](Getting-started) |
+| Build it from source | [Build from source](Build-from-source) |
 | Write or understand a patch file | [Write a patch file](Write-a-patch-file) |
 | Run the engine | [Run the engine](Run-the-engine) |
 | Patch it from a controller | [Control it over AES70](Control-it-over-AES70) |

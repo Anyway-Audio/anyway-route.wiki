@@ -1,64 +1,33 @@
-# Getting started
+# Getting started with Anyway Route
 
-The shortest working example on one machine: build the engine, start it, and look at it. Anyway Route is built from the repository. It is not published on crates.io.
+Anyway Route lets you patch network audio from a web page: you pick a stream on the left, pick a computer on the right, and that computer plays it. It works with AES67 devices, including Dante devices with AES67 turned on.
+
+> **Before the first release.** These steps install a published release. Anyway Route's first release (0.1.0-alpha.1) is being prepared; until it is on the [releases page](https://github.com/Anyway-Audio/anyway-route/releases), the install command says that no release has a build yet.
 
 ## What you need
 
-- Rust 1.88 or later.
-- A C compiler.
-- On Linux, the ALSA development files. Fedora: `sudo dnf install gcc pkgconf-pkg-config alsa-lib-devel git`. Debian and Ubuntu: `libasound2-dev` in place of `alsa-lib-devel` (not tried).
-- On macOS, Xcode's command line tools.
-- A network interface, and its IPv4 address. Wired is best.
+- A computer to run it on, connected to your audio network **by an Ethernet cable** (Wi-Fi works for trying it, not for sending audio).
+- Something to hear: the computer's own speakers or headphone output, or a USB audio interface plugged into it.
+- Something to listen to: a Dante or AES67 device on the same network, or a second computer running Anyway Route.
+- A phone, tablet or computer with a web browser on the same network, to open the routing page.
 
-## Build
+## Pick your computer
 
-```
-git clone https://github.com/Anyway-Audio/anyway-route && cd anyway-route
-cargo build --release -p anyway-route-cli
-```
+| Computer | How well it works today | Guide |
+|---|---|---|
+| Raspberry Pi 4 or 5 (Raspberry Pi OS, 64-bit) | Runs as a service and serves the routing page. Playing audio on a Pi has not been tried yet. | [raspberry-pi.md](Install-on-a-Raspberry-Pi) |
+| Linux desktop or laptop (Ubuntu 22.04 or later, Debian 12 or later, Fedora) | Runs, serves the page and finds the other engines. Playing a Dante device's stream on Linux has not been tried yet. | [linux.md](Install-on-Linux) |
+| Mac with Apple silicon (M1 or later) | Has received a Dante device's AES67 stream. The program is not signed by Apple yet, and macOS may ask for permission to use the local network. | [macos.md](Install-on-a-Mac) |
+| Windows 10 or 11 (x86-64) | **Not supported yet.** It has only been run in tests on one computer, never on a real network. Try it only if you want to help find what breaks. | [windows.md](Install-on-Windows) |
+| Intel Mac, 32-bit Raspberry Pi OS, Raspberry Pi 3 or older | No ready-made program. | |
 
-This makes `target/release/anyway-route`.
+Then: [Your first route](Your-first-route): open the page, see your devices, make a route and hear it.
 
-## See the sound devices
+## Things to know first
 
-```
-target/release/anyway-route devices
-```
+- **There is no login.** Anyone on your network can open the routing page and change the routing. Use it only on a network you trust.
+- It is early software (alpha). Tell us what went wrong, or right, in [GitHub issues](https://github.com/Anyway-Audio/anyway-route/issues).
+- To update it later, run the same install command again. To remove it, see the end of your computer's guide.
 
-It lists the output and input devices.
 
-## Start the engine
-
-```
-target/release/anyway-route run --interface 192.0.2.10
-```
-
-Use your interface's address in place of 192.0.2.10. On a new patch, the engine:
-
-- names the outputs from the sound device ("Out 1", "Out 2", and so on) and its inputs from the input device ("In 1", "In 2", and so on),
-- gives the patch one send of inputs 1 and 2, named after the computer,
-- prints where its patch file is and where AES70 listens (port 65000 unless `--port` says otherwise),
-- prints each line of its history as it happens, until Ctrl-C.
-
-At Ctrl-C every send is withdrawn, so receivers learn at once that it went.
-
-## Patch it
-
-Any AES70 controller can patch it. The repository's own script uses AES70py, a Python AES70 controller library (Python 3.12 or newer, with the `promise` package). See [Control it over AES70](Control-it-over-AES70).
-
-```
-scripts/bench.py 192.0.2.10 list
-scripts/bench.py 192.0.2.10 add "Stage box" 1:1 2:2
-scripts/bench.py 192.0.2.10 states
-```
-
-Stop the sender and the line `[1] missing` appears within a few seconds. Start it and the stream is back. Restart `anyway-route run` and it plays again with no further command.
-
-## Know before you go
-
-- The engine has never been run on Linux against real hardware. A report is welcome: see [Contributing and help wanted](Contributing-and-help-wanted).
-- With a send enabled it may serve a PTP clock. See [Run the engine](Run-the-engine) before running it on a network with live gear.
-
-Where the `anyway` command is installed, `anyway route devices` and `anyway route run ...` run the same program. Upgrading from Cielo: see the [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md), under "Renamed".
-
-Draws on: [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md) ("State", "Try it"), [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).
+This page mirrors [docs/getting-started/README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/getting-started/README.md) in the repository; if they differ, the repository is right.
