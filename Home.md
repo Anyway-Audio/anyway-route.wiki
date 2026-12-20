@@ -14,7 +14,7 @@ Control is AES70 throughout. Any AES70 controller can patch an Anyway Route engi
 
 ## Status: alpha
 
-**The engine runs. The controller app does not exist yet.** The `anyway-route` program receives AES67 streams and plays them to one sound device (not yet checked by ear), sends streams from one sound input device, is patched over AES70, remembers the patch in a file and brings each stream back after a restart.
+**The engine runs, and serves a routing page any browser on the network can open.** The `anyway-route` program receives AES67 streams and plays them to one sound device (not yet checked by ear), sends streams from one sound input device, is patched over AES70, remembers the patch in a file and brings each stream back after a restart.
 
 What it does not do yet, from the README:
 
@@ -26,7 +26,7 @@ What it does not do yet, from the README:
 - It has been run against one hardware sender on a small network, for an hour at the longest, on a Mac. It has never been run on Linux against a real device.
 - Some AES70 details are Anyway Route's own choices and may change.
 
-**In development, not on the default branch and not released:** the `page-engine` branch (a draft pull request) has the engine serve a routing web page, on port 8080, and the device core's AES70 over WebSocket, on port 65001. The [Getting started](Getting-started) guides describe installing that version as a user; they work from its first release (0.1.0-alpha.1), which is being prepared. The other pages follow the `main` branch.
+**Released: 0.1.0-alpha.2** (the first release with programs, on the [releases page](https://github.com/Anyway-Audio/anyway-route/releases)). The engine serves a routing web page on port 8080, and the device core's AES70 over WebSocket on port 65001. The [Getting started](Getting-started) guides install it as a user, with one command.
 
 **Trust: nothing on the network is checked.** There is no login. Anyone on the network can patch the engine over AES70, announce a stream, or send one. Run it only on a network you trust.
 
