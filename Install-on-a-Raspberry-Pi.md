@@ -40,12 +40,12 @@ sudo install -d -m 0755 /etc/apt/keyrings
 curl -fsSL https://anyway-audio.github.io/apt/anyway-archive-keyring.gpg | sudo tee /etc/apt/keyrings/anyway-archive-keyring.gpg >/dev/null
 printf 'Types: deb\nURIs: https://anyway-audio.github.io/apt\nSuites: stable\nComponents: main\nSigned-By: /etc/apt/keyrings/anyway-archive-keyring.gpg\n' | sudo tee /etc/apt/sources.list.d/anyway.sources
 sudo apt update
-sudo apt install anyway-route
+sudo apt install anyway-route-desktop     # Raspberry Pi OS Lite: anyway-route
 ```
 
 To check the key first: `gpg --show-keys /etc/apt/keyrings/anyway-archive-keyring.gpg` shows the fingerprint `E013 795F 7B52 6971 474A  F4A6 93A2 C6F3 F159 C694` (`gpg` prints it without the spaces).
 
-It installs Anyway Route as a package and starts it as your service, from boot. Updates come with `sudo apt update && sudo apt upgrade`. Its routing page's address: `journalctl --user -u anyway-route -o cat | grep 'web:'` (if that shows nothing yet, wait a few seconds; or open `http://<this computer's name>.local:8080/`, which the install printed). It uses the Pi's default sound device and does not add the Anyway Route sound card of the desktop Raspberry Pi OS; for that card, use the install line below instead. (`--card null`, which the install line sets on Lite, is one line in `~/.config/anyway-route/service.env`: `ANYWAY_ROUTE_ARGS=--card null`, then `systemctl --user restart anyway-route`.) Use one of the two, not both: to switch, first remove the one you have. Then go on at step 4.
+It installs Anyway Route as a package and starts it as your service, from boot. Updates come with `sudo apt update && sudo apt upgrade`. Its routing page's address: `journalctl --user -u anyway-route -o cat | grep 'web:'` (if that shows nothing yet, wait a few seconds; or open `http://<this computer's name>.local:8080/`, which the install printed). On the desktop Raspberry Pi OS, `anyway-route-desktop` adds the Anyway Route sound card, as the install line does. On Lite, `anyway-route` uses the Pi's default sound device; for no sound at all (`--card null`, which the install line sets on Lite), put `ANYWAY_ROUTE_ARGS=--card null` in `~/.config/anyway-route/service.env`, then `systemctl --user restart anyway-route`. Use one of the two, not both: to switch, first remove the one you have. Then go on at step 4.
 
 **Or with the install line:** copy this line into the terminal and press Enter:
 
@@ -81,7 +81,7 @@ Next: [Your first route](Your-first-route).
 - **Update:** apt: `sudo apt update && sudo apt upgrade`. Install line: run it again.
 - **See what it is doing:** `journalctl --user -u anyway-route -e`
 - **Stop it / start it:** `systemctl --user stop anyway-route` / `systemctl --user start anyway-route`
-- **Remove it (apt):** `sudo apt remove anyway-route`
+- **Remove it (apt):** `sudo apt remove anyway-route-desktop` (or `anyway-route`)
 - **Remove it (install line):**
 
   ```
