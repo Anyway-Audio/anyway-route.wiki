@@ -67,6 +67,6 @@ Stop the sender and the line `[1] missing` appears within a few seconds. Start i
 - The engine has never been run on Linux against real hardware. A report is welcome: see [Contributing and help wanted](Contributing-and-help-wanted).
 - With a send enabled it may serve a PTP clock. See [Run the engine](Run-the-engine) before running it on a network with live gear.
 
-Where the `anyway` command is installed, `anyway route devices` and `anyway route run ...` run the same program. Upgrading from Cielo: see the [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md), under "Renamed".
+Where the `anyway` command is installed, `anyway route devices` and `anyway route run ...` run the same program.
 
 Draws on: [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md) ("State", "Try it"), [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).

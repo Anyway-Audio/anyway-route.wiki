@@ -56,7 +56,7 @@ The engine locks the patch file's store when it starts. A second engine on the s
 
 ## Where things are
 
-- The patch file. Default places: macOS `~/Library/Application Support/Anyway Route/patch.toml`; Linux `$XDG_CONFIG_HOME/anyway-route/patch.toml` (or `~/.config/anyway-route/patch.toml`); Windows `%APPDATA%\Anyway Route\patch.toml`. `anyway-route run` prints it at start. A patch file left by Cielo, this program's earlier name (`Cielo/patch.toml` or `cielo/patch.toml`), is copied to the new place at the first start when there is no file there; the old file stays where it was.
+- The patch file. Default places: macOS `~/Library/Application Support/Anyway Route/patch.toml`; Linux `$XDG_CONFIG_HOME/anyway-route/patch.toml` (or `~/.config/anyway-route/patch.toml`); Windows `%APPDATA%\Anyway Route\patch.toml`. `anyway-route run` prints it at start.
 - The history log: `patch.log` beside it. Past 1 MiB it is renamed `patch.log.1`.
 - AES70 listens on the interface address and port 65000.
 
