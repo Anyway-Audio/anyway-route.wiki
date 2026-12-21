@@ -56,6 +56,10 @@ If the page does not open, see [Troubleshooting](Your-first-route#troubleshootin
 
 Next: [Your first route](Your-first-route).
 
+## The Anyway Card: a sound card for any program
+
+The installer package (`anyway-route-<version>-aarch64-apple-darwin.pkg` on the [releases page](https://github.com/Anyway-Audio/anyway-route/releases), from 0.1.0-alpha.6; signed and notarized) also installs the **Anyway Card**, a sound device every program on the Mac can play to and record from. Installing it restarts Core Audio, so every program's sound stops for a moment. The install line and Homebrew do not install the card. Run the engine with `--card virtual` (or choose the virtual card on the routing page) and set the number of outputs and inputs there: what a program plays to "Anyway Card" can then be sent to the network, and what the engine receives can be recorded from it. Without it the Mac plays through its sound output and sends from its sound input, as above. More in [the virtual card](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/virtual-card.md#macos-the-anyway-card).
+
 ## About the "not signed" warning
 
 The program is not yet signed by Apple. Installed with the line above it runs without a warning. If you download it by hand from the releases page instead, macOS refuses to open it; the line above is the way to install it for now.
