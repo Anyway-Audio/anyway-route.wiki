@@ -18,7 +18,7 @@ Control is AES70 throughout. Any AES70 controller can patch an Anyway Route engi
 
 What it does not do yet, from the README:
 
-- It sends only from a sound device's input. Sending from the Mac sound card comes later.
+- It sends from a sound device's input, or, with `--card virtual`, from what programs play to its sound card (on Linux through PipeWire; on a Mac the Anyway Card, from 0.1.0-alpha.6).
 - Sending has not been run against hardware yet.
 - A subscription can have a second path (SMPTE ST 2022-7, a stream sent twice): the engine receives both and plays them as one stream. This has been tested on loopback only, not yet against a hardware sender or on two real networks.
 - Following a stream to a replaced unit by the sender's identity is designed but not live. Today it follows a stream by its name.
@@ -26,7 +26,7 @@ What it does not do yet, from the README:
 - It has been run against one hardware sender on a small network, for an hour at the longest, on a Mac. It has never been run on Linux against a real device.
 - Some AES70 details are Anyway Route's own choices and may change.
 
-**Released: 0.1.0-alpha.5** (on the [releases page](https://github.com/Anyway-Audio/anyway-route/releases), and on crates.io). The engine serves a routing web page on port 8080, and the device core's AES70 over WebSocket on port 65001. The [Getting started](Getting-started) guides install it as a user, with one command.
+**Released: 0.1.0-alpha.6** (on the [releases page](https://github.com/Anyway-Audio/anyway-route/releases), and on crates.io). The engine serves a routing web page on port 8080, and the device core's AES70 over WebSocket on port 65001. The [Getting started](Getting-started) guides install it as a user, with one command.
 
 **Trust: nothing on the network is checked.** There is no login. Anyone on the network can patch the engine over AES70, announce a stream, or send one. Run it only on a network you trust.
 
