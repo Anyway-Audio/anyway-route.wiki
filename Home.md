@@ -28,7 +28,7 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 
 ## Read this before you rely on it
 
-- **There is no login.** Anyone on your network can change the routing. Use it on a network you trust.
+- **There is no login.** Anyone on your network can change the routing. Use it on a network you trust. Anyway Control 0.1.0-beta.8 has [secure control](https://github.com/Anyway-Audio/anyway-control/wiki/Secure-control), but Anyway Route does not use it yet, so no update protects your engines today.
 - **No hardware receiver has played one of its sends yet.** Other Anyway computers have. See [Compatibility](Compatibility).
 - **It does not control Dante devices.** Pointing a Dante receiver at a stream still needs Dante Controller.
 - Windows has an installer to try. It is not supported yet.

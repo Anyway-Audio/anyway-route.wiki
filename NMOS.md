@@ -35,6 +35,6 @@ This computer, its subnet, and networks you add with `--nmos-allow 198.51.100.0/
 
 ## Not built
 
-IS-08, IS-09, IS-10, IS-12, receiver capabilities (BCP-004-01), a registry found by unicast DNS, and setting a second path. A registry is [in development](In-development).
+IS-08, IS-09, IS-10, IS-12, receiver capabilities (BCP-004-01), a registry found by unicast DNS, and setting a second path. There is no registry in Anyway Route. One to try is [in Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki/NMOS-in-your-program#try-the-registry).
 
 The detail: [docs/nmos.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/nmos.md).

@@ -25,7 +25,7 @@ To open the page, yes. To listen, yes, with more delay. To send, no.
 Yes, in the phone's browser. An app is [in development](In-development).
 
 **Who can change my routes?**
-Anyone on your network. There is no login yet.
+Anyone on your network. There is no login yet. The [secure control](https://github.com/Anyway-Audio/anyway-control/wiki/Secure-control) in Anyway Control 0.1.0-beta.8 is not in Anyway Route, so updating does not change this.
 
 **Will it send my microphone?**
 Only if you make a send for it.
