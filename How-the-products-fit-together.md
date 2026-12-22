@@ -4,11 +4,11 @@ This page is for every Anyway product. Each does one job, and can be used alone.
 
 | Product | Its job | Newest release |
 |---|---|---|
-| [Anyway Stream](https://github.com/Anyway-Audio/anyway-stream/wiki) | **The audio.** Sends and receives AES67, keeps time with PTP | 0.1.0-beta.7 |
+| [Anyway Stream](https://github.com/Anyway-Audio/anyway-stream/wiki) | **The audio.** Sends and receives AES67, keeps time with PTP | 0.1.0-beta.9 |
 | [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki) | **The control.** AES70: lets a program read and change a device | 0.1.0-beta.7 |
 | [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki) | **The routing.** Puts both to work: a web page, and an engine that remembers | 0.1.0-beta.3 |
 | [Anyway Clock](https://github.com/Anyway-Audio/anyway-clock/wiki) | **The time.** Makes a Raspberry Pi the network's clock | None yet |
-| [Anyway Base](https://github.com/Anyway-Audio/anyway-base) | **The shared parts,** for programmers. Nothing to install | 0.1.0-beta.8 |
+| [Anyway Base](https://github.com/Anyway-Audio/anyway-base) | **The shared parts,** for programmers. Nothing to install | 0.1.0-beta.10 |
 
 ## In one picture
 
@@ -38,6 +38,7 @@ This page is for every Anyway product. Each does one job, and can be used alone.
 | Route audio from a web page | Route |
 | Play a computer's sound to the network | Route |
 | Test a network, or record a stream, from a terminal | Stream |
+| Send audio to another site over a VPN | Stream: [Links between sites](https://github.com/Anyway-Audio/anyway-stream/wiki/Links-between-sites) |
 | Write a program that sends or receives audio | Stream |
 | Build or control an AES70 device | Control |
 | Give the network one good clock | Clock, or any PTP grandmaster |
@@ -47,10 +48,10 @@ You do not install Stream or Control to use Route. They are built in.
 ## Who depends on whom
 
 - Route is built on Stream and Control.
-- Control uses one crate from Stream, for finding devices.
-- Stream needs none of the others.
+- Control uses one shared crate, for finding devices.
+- Stream needs neither Control nor Route.
 - Clock sets up and watches linuxptp and chrony. It works with any AES67 network.
-- Base holds the crates that more than one product needs. The products move over to it with their next releases.
+- Base holds the crates that more than one product needs. Stream takes them from there since 0.1.0-beta.9. The others move over with their next releases.
 
 ## What none of them does
 

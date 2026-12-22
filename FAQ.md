@@ -34,7 +34,7 @@ Only if you make a send for it.
 The best one. See [Clocks and alarms](Clocks-and-alarms).
 
 **Can I hear it over the internet?**
-No. It is for a local network.
+No. Anyway Route is for a local network. Between two sites joined by a VPN, the `anyway` command can carry audio: [Links between sites](https://github.com/Anyway-Audio/anyway-stream/wiki/Links-between-sites).
 
 **Can another program patch it?**
 Yes, over [AES70](Control-it-over-AES70) or [NMOS](NMOS).

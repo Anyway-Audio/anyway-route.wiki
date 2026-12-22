@@ -8,7 +8,7 @@
 - **ufw and nftables** in the engine's firewall check, and the missing IGMP line in what the installer prints.
 - **Secure control.** Pair a controller once. Then only approved people can change a route.
 - **More NMOS,** a registry included.
-- **A compliance switch** for each standard.
-- **Links between sites,** over a VPN or the internet.
+- **A compliance switch** for each standard. The `anyway` command [has it now](https://github.com/Anyway-Audio/anyway-stream/wiki/Keep-to-the-standard). Anyway Route does not yet.
+- **Links between sites** in Anyway Route. The `anyway` command [has them now](https://github.com/Anyway-Audio/anyway-stream/wiki/Links-between-sites), over a VPN.
 
 What is out now: [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md). Every product's plan: [roadmap](https://anyway.audio/roadmap/).

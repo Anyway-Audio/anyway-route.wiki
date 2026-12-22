@@ -80,4 +80,14 @@ The page marks one **Rival**, with a red line. Almost always a firewall is the c
 
 **Trust leaders** is kept by your browser only. It stops the alarm. It does not stop an engine from following a clock.
 
+### "Unknown leader" after an update of Anyway Stream
+
+A computer that runs the `anyway` command has a new clock identity from Anyway Stream 0.1.0-beta.9. If it leads your network, the page does not know it any more.
+
+1. Find the new identity: `anyway ptp query default --interface 192.0.2.10`, from any computer with that command.
+2. Compare it with the leader on this page.
+3. If they are the same, click **Trust leaders**. Do this in each browser you use.
+
+**Forget trusted** empties the list, old identities too. Then trust the leader you have now. Engines of Anyway Route 0.1.0-beta.3 keep their identity. Every other place such a list can be: [New clock identities](https://github.com/Anyway-Audio/anyway-stream/wiki/PTP-basics-and-domains#new-clock-identities-from-010-beta9).
+
 The exact rules and times: [docs/aes70.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/aes70.md#health-and-alerts). Alerts in your own monitoring: [Monitoring](Monitoring).
