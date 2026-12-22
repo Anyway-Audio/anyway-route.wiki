@@ -1,0 +1,46 @@
+# FAQ
+
+**What do I need to route audio?**
+One computer with Anyway Route, a browser, and something that sends AES67.
+
+**Does it replace Dante Controller?**
+No. It cannot change a Dante device. You use Dante Controller to turn AES67 on, and to point a Dante receiver at a stream.
+
+**Can a Dante device play what Anyway Route sends?**
+It should: the stream is an AES67 stream like any other, and an AVIO has played one from Anyway Stream. Nobody has recorded it with Anyway Route yet.
+
+**Must the page stay open?**
+No. The computers do the work. Close it.
+
+**Must one computer be the server?**
+No. Every one stores its own routes and serves the page.
+
+**What if a computer loses power?**
+It is built to come back with its routes when it starts. Restarting an engine has been tested. Cutting the power has not.
+
+**Can I use Wi-Fi?**
+To open the page, yes. To listen, yes, with more delay. To send, no.
+
+**Can I control it from my phone?**
+Yes, in the phone's browser. An app is [in development](In-development).
+
+**Who can change my routes?**
+Anyone on your network. There is no login yet.
+
+**Will it send my microphone?**
+Only if you make a send for it.
+
+**Which clock leads?**
+The best one. See [Clocks and alarms](Clocks-and-alarms).
+
+**Can I hear it over the internet?**
+No. It is for a local network.
+
+**Can another program patch it?**
+Yes, over [AES70](Control-it-over-AES70) or [NMOS](NMOS).
+
+**Is it certified?**
+No. See [Standards and departures](Standards-and-departures).
+
+**What does it cost?**
+Nothing. It is free software under AGPL-3.0-or-later, with [commercial exceptions](https://github.com/Anyway-Audio/anyway-route/blob/main/COMMERCIAL.md) for makers who cannot ship AGPL code.

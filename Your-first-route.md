@@ -1,84 +1,49 @@
 # Your first route
 
-You have Anyway Route running on at least one computer ([Getting started](Getting-started)). Now: open the routing page, see what is on the network, make a route and hear it.
+Anyway Route runs on at least one computer ([Getting started](Getting-started)). Now hear something through it.
 
 ## 1. Have something to listen to
 
-Anyway Route plays **AES67** streams. Any of these will do:
+Any one of these:
 
-- **A Dante device** (an AVIO adapter, a stage box, a console) with AES67 turned on. In **Dante Controller**:
-  1. Open the device (double-click it), go to the **AES67 Config** tab, set **AES67 Mode** to **Enabled**, and reboot the device when asked.
-  2. In the **Routing** view, choose **Device**, **Create Multicast Flow**, select the device, tick **AES67 Flow**, tick the channels to send, and click **Create**.
+- **A Dante device** with AES67 mode on, restarted, and an AES67 multicast flow made. The steps: [Dante devices](https://github.com/Anyway-Audio/anyway-stream/wiki/Dante-and-other-AES67-devices#dante-devices).
+- **Another computer with Anyway Route and its sound card.** It sends what programs play to that card, as a stream named after the computer. See [The sound card](The-sound-card).
+- **Any other AES67 device** that announces its streams.
 
-  The device now announces an AES67 stream on the network. Play something into it.
-- **Another computer running Anyway Route.** Each one sends its first two inputs (its microphone, or an audio interface's inputs 1 and 2) as a stream named after the computer, once it is wired and has a clock.
-- **Any other AES67 device** that announces its streams (SAP).
+A microphone is never sent unless you make a send for it yourself.
 
 ## 2. Open the routing page
 
-On any phone, tablet or computer on the same network, open the address your install printed, the one with numbers, for example:
+On any phone, tablet or computer on the same network, open the address your install printed:
 
 ```
 http://192.0.2.10:8080/
 ```
 
-`http://anyway.local:8080/` and the computer's name (`http://studio-pi.local:8080/`) also work in many browsers, but not all (see [Troubleshooting](#troubleshooting)). Any Anyway Route computer's page shows the whole network.
+You see a grid. **Send** is down the side: every device that sends, one row a channel. **Receive** is along the top: every Anyway Route computer, one column an output.
 
-You should see a grid, the **Routing** matrix:
+A stream can take up to a minute to appear.
 
-- along the top, under **Receive**, every **Anyway Route computer** by its name, with its outputs (its speakers or audio interface) as columns. A computer with no sound device, a Raspberry Pi with no audio interface say, has one column marked "—": it can be seen, but nothing can play on it;
-- down the side, under **Send**, every device that sends: your Dante device's AES67 flow, listed under the device's name or its address (a number such as `192.0.2.20`) with one row per channel, and each Anyway Route computer with its inputs and its own send (one with no inputs says "no inputs").
+## 3. Click where they meet
 
-Click any computer's name to open it: its sends, its clock, its health. A phone or a narrow window shows the same as lists: each computer's outputs, then everything that sends.
+Click the square where channel 1 of the stream meets output 1 of the computer you want to hear it on. Do the same for channel 2 and output 2.
 
-The streams can take up to a minute to appear: devices announce them every 30 seconds or so.
+A solid black square plays. Red means routed but not well: hold the pointer over it to see why.
 
-## 3. Make a route
+On a phone there is a list instead of a grid. Pick a channel beside each output.
 
-Each row is a channel that is sent; each column is an output that can play it. Click the square where a channel of your Dante device's stream meets an output of the computer you want to hear it on. Do the same for the second channel and the second output, for stereo.
-
-The square turns solid when the computer is playing it. A red square or outline means it is routed but not playing well; hold the pointer over it to see why.
-
-On a phone, each computer's outputs are listed with a picker beside each: pick your Dante device's channel 1 for the first output and channel 2 for the second.
+![The page on a phone](images/phone.png)
 
 ## 4. Hear it
 
-Within a second or two you hear the stream on that computer's speakers or audio interface. That is the whole loop: a stream found, a route made, the audio playing.
+Within a second or two it plays.
 
-Now try:
+**On a Mac installed with the package**, the sound goes to the Anyway Card, not to the speakers. See [The sound card](The-sound-card#mac).
 
-- **Restart** that computer. When it is back, it plays the same stream again by itself, with no page open.
-- **Unplug** the sender's network cable for a few seconds and plug it back in. The route comes back by itself.
-- **Click the square again** (on a phone, pick "—") to remove the route.
+Now try to break it:
 
-## Troubleshooting
+- **Restart** the computer. It plays again by itself, with no page open.
+- **Unplug** the sender for a few seconds. The route comes back.
+- **Click the square again** to remove the route.
 
-**The page does not open.**
-
-- **Use the address with numbers**, not a name. "This site can't be reached", `DNS_PROBE_FINISHED_NXDOMAIN` or "server not found" on `anyway.local` or a computer's `.local` name means this browser does not look up local names: ChromeOS, some Android phones, some Windows setups, and Chrome or Edge with **Use secure DNS** turned on (Settings, Privacy and security, Security) cannot. The address works everywhere.
-- **Finding the address:** the install printed it. Later: on Linux and the Raspberry Pi, `journalctl --user -u anyway-route -o cat | grep 'web:'`; on a Mac, `grep 'web:' ~/Library/Logs/anyway-route/output.log`; or your router's list of connected devices (the computer's name, then its IP address), followed by `:8080`.
-- The page is served only to your local network: a phone on mobile data, or on a guest Wi-Fi, cannot open it.
-- Check that Anyway Route is running: Linux and Raspberry Pi `systemctl --user status anyway-route`; Mac `tail ~/Library/Logs/anyway-route/output.log`.
-- Fedora: the install opens the firewall for you. With another firewall, open TCP 8080 and 65000-65001, and UDP 319-320, 5004, 5353 and 9875.
-
-**My Dante device's stream is not listed.**
-
-- AES67 must be **enabled** on the device and the device rebooted, and an **AES67 multicast flow** created (step 1). An ordinary Dante flow is not AES67.
-- The computer running Anyway Route must be on the same network (the same VLAN) as the device.
-
-**It is routed but I hear nothing.**
-
-- Check the computer's own volume and output. Anyway Route plays on the system's default output; choose another with `--device` (see below).
-- The page shows why for a route that does not play: hold the pointer over the square, or open the alerts.
-- On Linux and the Raspberry Pi, the install asks for your password to give Anyway Route the right to keep time (PTP). If you skipped it, run the install again.
-
-**It picked the wrong network, or the wrong sound output.** Give it options:
-
-- Linux and Raspberry Pi: put them in `~/.config/anyway-route/service.env`, for example `ANYWAY_ROUTE_ARGS=--interface eth0 --device "USB Audio"`, then `systemctl --user restart anyway-route`.
-- Mac: see [docs/service.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/service.md), "launchd".
-- `~/.local/bin/anyway-route devices` lists the sound outputs and inputs by name.
-
-Still stuck? Open an issue at [github.com/Anyway-Audio/anyway-route/issues](https://github.com/Anyway-Audio/anyway-route/issues) with what you did and what the page and log say.
-
-
-This page mirrors [docs/getting-started/first-route.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/getting-started/first-route.md) in the repository; if they differ, the repository is right.
+Nothing heard? [Troubleshooting](Troubleshooting). More about the page: [Use the routing page](Use-the-routing-page).

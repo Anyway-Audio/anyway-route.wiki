@@ -1,52 +1,34 @@
-# Install on Windows (not supported yet)
+# Try it on Windows (not supported yet)
 
-**Anyway Route is not supported on Windows yet.** It has been built and tested on one Windows computer, but it has never been run on a real audio network. Sending audio from Windows is known not to work in tests. Install it only to try it and to tell us what happens, in [GitHub issues](https://github.com/Anyway-Audio/anyway-route/issues).
+It has been built and tested on one Windows computer, never on a real audio network. In tests, sending did not work. Install it only to help find what breaks, and tell us in [GitHub issues](https://github.com/Anyway-Audio/anyway-route/issues).
 
-For Windows 10 or 11 on a 64-bit Intel or AMD processor.
+For Windows 10 or 11 on a 64-bit Intel or AMD processor. Set the network to **Private** first (Settings, Network & internet).
 
-## You need
+## With the installer
 
-- The computer connected to your audio network by an Ethernet cable, with the network set as **Private** (Settings, Network & internet, your connection, *Private network*).
-- Speakers or headphones.
+1. From the [newest release](https://github.com/Anyway-Audio/anyway-route/releases), download `anyway-route-0.1.0-beta.3-x86_64-pc-windows-msvc.msi`.
+2. Open it. It is not signed, so Windows warns: **More info**, **Run anyway**, then **Yes**.
 
-## 1. Install it
+It starts at each sign-in, opens the firewall on private networks, and adds **Anyway Route** to the Start menu. That entry opens the page.
 
-1. Open the [newest release](https://github.com/Anyway-Audio/anyway-route/releases) (the top one, a *Pre-release* while Anyway Route is in alpha) and, under **Assets**, download `anyway-route-<version>-x86_64-pc-windows-msvc.msi`.
-2. Open it. It is not signed yet, so Windows warns: **Windows protected your PC**: click **More info**, then **Run anyway**.
-3. Windows asks **Do you want to allow this app to make changes to your device?**: click **Yes**.
+## Or with PowerShell
 
-It installs Anyway Route in `C:\Program Files\Anyway Route`, lets it through the Windows firewall on private and domain networks, starts it (hidden), and starts it each time you sign in. It adds **Anyway Route** to the Start menu, which opens the routing page.
+```
+irm https://raw.githubusercontent.com/Anyway-Audio/anyway-route/main/scripts/install.ps1 -OutFile install-anyway-route.ps1
+powershell -ExecutionPolicy Bypass -File .\install-anyway-route.ps1
+```
 
-(`winget install Anyway.AnywayRoute` will work once Microsoft accepts the package; it is in review.)
+It prints the page's address. Use one way, not both. winget does not have it yet: the package is in review.
 
-**Or, with PowerShell** (into your own user folder, no installer):
+There is no Anyway Route sound card on Windows.
 
-1. Open **PowerShell** (Start menu, type *PowerShell*, press Enter). Not as administrator.
-2. Copy these two lines into it and press Enter:
+## Look after it
 
-   ```
-   irm https://raw.githubusercontent.com/Anyway-Audio/anyway-route/main/scripts/install.ps1 -OutFile install-anyway-route.ps1
-   powershell -ExecutionPolicy Bypass -File .\install-anyway-route.ps1
-   ```
+| To | Do |
+|---|---|
+| Update | Open the newer `.msi`, or run the two PowerShell lines again |
+| See what it does | Open `%APPDATA%\Anyway Route\patch.log` in Notepad |
+| Remove (installer) | Settings, Apps, **Anyway Route**, Uninstall |
+| Remove (PowerShell) | `powershell -ExecutionPolicy Bypass -File .\install-anyway-route.ps1 -Uninstall` |
 
-3. Windows asks **Do you want to allow this app to make changes to your device?** once: click **Yes**. That lets Anyway Route through the Windows firewall on private networks.
-
-   It installs Anyway Route in your user folder and starts it, hidden, each time you log in. It prints where the routing page is, for example `http://192.0.2.10:8080/`.
-
-Use one of the two, not both. To switch from the PowerShell copy to the installer, first run `powershell -ExecutionPolicy Bypass -File .\install-anyway-route.ps1 -Uninstall`.
-
-## 2. Check it is running
-
-Click **Anyway Route** in the Start menu (installer), or open the address the PowerShell lines printed. If the Start-menu link opens nothing, the address is in the line starting `web:` of `%LOCALAPPDATA%\Anyway Route\output.log` (open it in Notepad). You should see the routing page, with this computer's name on it.
-
-Next: [Your first route](Your-first-route).
-
-## Update or remove
-
-- **Update:** download and open the newer `.msi` (it replaces the one installed), or run the two PowerShell lines again.
-- **See what it is doing:** open `%APPDATA%\Anyway Route\patch.log` in Notepad (the installer's copy also writes `%LOCALAPPDATA%\Anyway Route\output.log`).
-- **Remove it:** installer: Settings, Apps, **Anyway Route**, Uninstall. PowerShell: `powershell -ExecutionPolicy Bypass -File .\install-anyway-route.ps1 -Uninstall`. Your routing is kept in `%APPDATA%\Anyway Route`.
-- More about the installer: [packaging/windows.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/packaging/windows.md).
-
-
-This page mirrors [docs/getting-started/windows.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/getting-started/windows.md) in the repository; if they differ, the repository is right.
+Your routes stay in `%APPDATA%\Anyway Route`.

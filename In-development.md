@@ -1,0 +1,14 @@
+# In development
+
+**None of this is in a release.** Some of it is merged and waiting, some is being written. It may change or be dropped. There are no dates.
+
+- **New screens for the routing page:** a tree of the whole system beside the matrix, a view that traces a route, and the location of each engine.
+- **An iPhone app.** The page's "Pair a phone" code is for it.
+- **A list of trusted clocks, kept in the engine,** and a way to accept a held clock step without a restart.
+- **ufw and nftables** in the engine's firewall check, and the missing IGMP line in what the installer prints.
+- **Secure control.** Pair a controller once. Then only approved people can change a route.
+- **More NMOS,** a registry included.
+- **A compliance switch** for each standard.
+- **Links between sites,** over a VPN or the internet.
+
+What is out now: [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md). Every product's plan: [roadmap](https://anyway.audio/roadmap/).

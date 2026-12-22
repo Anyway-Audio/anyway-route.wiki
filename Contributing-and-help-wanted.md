@@ -1,22 +1,22 @@
-# Contributing and help wanted
+# Help wanted, contributing
 
 ## Help wanted
 
-The README keeps a current list. Please read it rather than this summary: [README.md, "Help wanted"](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md). Reports of any of these, working or not, are the most useful thing you can send:
+A report from gear we do not have is the most useful thing you can send, working or not:
 
-- Linux, on hardware. The engine has never been run on Linux against a real device.
-- AES70 controllers other than AES70py.
-- AES67 devices and senders, grandmasters and switches not yet tried, and sample rates other than 48 kHz.
-- A long run, such as an 8-hour soak.
+- A Dante or AES67 device **playing** an engine's send.
+- Linux playing a hardware device's stream.
+- An AES70 or NMOS controller from any maker.
+- Other makers' AES67 devices, grandmasters and switches.
+- Two real networks with ST 2022-7.
+- A run of eight hours or more.
 
-What has been run, and what has not: [docs/hardware-test-results.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/hardware-test-results.md). What the first build left open: [docs/engine-receive-open-items.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/engine-receive-open-items.md).
+Say what you ran, on what, and what you heard. The list: [docs/help-wanted.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/help-wanted.md). Send it as [an issue](https://github.com/Anyway-Audio/anyway-route/issues). Replace private addresses and names first.
 
-## Contributing
+## Code
 
-Read [CONTRIBUTING.md](https://github.com/Anyway-Audio/anyway-route/blob/main/CONTRIBUTING.md). It covers the licence (AGPL-3.0-or-later), the contributor licence agreement ([CLA.md](https://github.com/Anyway-Audio/anyway-route/blob/main/CLA.md), signed once by adding your GitHub login to `CLA-SIGNATURES`), signing commits off, not copying code from closed or differently licensed patching products, using only documentation addresses in text and tests, and the checks to run before a pull request.
-
-How releases are made: [docs/RELEASING.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/RELEASING.md).
+Outside code contributions are on hold until the contributor licence agreement is final. Issues, ideas and reports are welcome now. When it opens: [CONTRIBUTING.md](https://github.com/Anyway-Audio/anyway-route/blob/main/CONTRIBUTING.md).
 
 ## Security
 
-Report a vulnerability privately, as [SECURITY.md](https://github.com/Anyway-Audio/anyway-route/blob/main/SECURITY.md) says. Do not open a public issue.
+Report a weakness privately: [SECURITY.md](https://github.com/Anyway-Audio/anyway-route/blob/main/SECURITY.md).

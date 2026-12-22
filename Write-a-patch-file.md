@@ -1,33 +1,33 @@
-# Write a patch file
+# The patch file
 
-Anyway Route remembers what it receives and what it sends in one TOML file, `patch.toml`. Normally Anyway Route writes it for you: you patch over AES70 and every change is saved. You can also write or edit one by hand.
+Each engine keeps its routes and sends in one file, `patch.toml`. It writes the file for you. You need this page only to back it up, copy it, mend it, or write one by hand.
+
+Where it is: [Run the engine](Run-the-engine#where-things-are).
 
 ## Rules
 
-- **Edit only with Anyway Route stopped.** The engine reads the file once, at start. Changes made while it runs are not noticed, and the next save replaces them.
-- **One engine to a file.** A second engine on the same patch file refuses to start.
-- Each save writes a temporary file, copies the current file to `patch.toml.previous`, then renames the temporary over `patch.toml`.
-- Channel, output and input numbers start at **1**.
-- If the file cannot be read, the engine starts with an empty patch, says why in its history, and never saves over the bad file.
-- The version is **2**. A version 1 file (receiving only) is read and migrated at the next save, which keeps the exact old bytes as `patch.toml.v1`. A file with a version above 2 is refused.
-- An Anyway Route that only knows version 1 cannot read version 2. To go back, stop Anyway Route and copy `patch.toml.v1` over `patch.toml`. Whatever was added since is lost.
+- **Stop the engine before you edit.** It reads the file once, at start. Changes made while it runs are lost.
+- Delete the last line, `# crc32 ...`, when you edit by hand. If you leave it, the engine still reads the file, and warns.
+- Channels, inputs and outputs count from **1**.
+- One engine to a file.
+
+## Back up, and copy
+
+Stop the engine and copy `patch.toml`. Do not give two running engines one copy: their sends would then share names and addresses.
 
 ## An example
 
 ```toml
-version = 2
-name = "Example Engine"
-device = "Example Interface"
-outputs = ["Out 1", "Out 2", "Out 3", "Out 4"]
-input_device = "Example Interface"
+version = 3
+name = "Hall"
+outputs = ["Left", "Right"]
 inputs = ["In 1", "In 2"]
-default_send_decided = true
-last_id = 3
+last_id = 2
 
 [[subscription]]
 id = 1
 label = "Stage left"
-name = "Example Stage"
+name = "Stage"
 enabled = true
 last_ptp = true
 redundant_set = 0
@@ -42,13 +42,13 @@ channel = 2
 
 [[subscription.path]]
 endpoint = 1
-sdp = "v=0\r\ns=Example Stage\r\n"
+sdp = ""
 
 [[send]]
-id = 3
+id = 2
 uid = "00112233445566778899aabbccddeeff"
 session_id = 1234567890
-name = "example-host"
+name = "Hall mics"
 enabled = true
 group = "239.69.12.34"
 port = 5004
@@ -60,55 +60,35 @@ sample_rate = 48000
 frames_per_packet = 48
 ```
 
-This is the repository's own example, trimmed to one subscription.
-
-## What the fields mean
-
-**Top level**
+This file was read by the released crate, version 0.1.0-beta.3.
 
 | Field | Meaning |
 |---|---|
-| `version` | 2 |
-| `name` | The engine's name, shown by the AES70 device manager |
-| `device` | Part of the sound output device's name. Left out means the default output |
-| `outputs` | One name per output of the device |
-| `input_device`, `inputs` | The same for the input device |
-| `last_id` | The highest ID ever used. New IDs start above it |
+| `outputs`, `inputs` | One name a channel |
+| `clock_role` | `auto` (the default), `primary` or `backup` |
+| `[card]` | Set by `--card virtual` or `null`: how many outputs and inputs |
+| `[[subscription]]` | A stream to receive. `name` must match the stream's name exactly |
+| `[[subscription.map]]` | Stream `channel` plays on `output` |
+| `[[subscription.path]]` | One path, or two. `sdp` is the last known description. The engine fills it in |
+| `[[send]]` | A stream to send. `sources` are the inputs, in channel order |
+| `group`, `port` | Where it is sent: 239.69.0.1 to 239.69.255.254 |
 
-**`[[subscription]]`** (at most 32): a stream the engine receives.
+Most 32 subscriptions and 16 sends. Every field: [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).
 
-| Field | Meaning |
-|---|---|
-| `id` | 1 and up. Also the AES70 endpoint ID of path 1 |
-| `label` | A name for people |
-| `name` | The stream's session name (SDP `s=` line), matched exactly |
-| `enabled` | Whether the engine should receive it |
-| `[[subscription.map]]` | One `output` and `channel` per entry: stream channel plays on that output. An output appears in only one subscription |
-| `redundant_set` | 0 = none. Subscriptions sharing a number are one redundant stream (ST 2022-7) |
-| `[[subscription.path]]` | One or two paths (two for a redundant stream: the engine receives both and plays them as one). `sdp` is the last known description |
+## If the file is damaged
 
-**`[[send]]`** (at most 16): a stream the engine sends from the input device.
+The engine uses `patch.toml.previous`, the file before the last change. It keeps the damaged one as `patch.toml.damaged` and says so in an alert. At most the last change is lost.
 
-| Field | Meaning |
-|---|---|
-| `uid`, `session_id` | Made once, never changed. Unique |
-| `name` | The stream's session name. Unique |
-| `group`, `port` | An IPv4 multicast group in 239.69.0.1 to 239.69.255.254, unique, and a UDP port (Anyway Route makes it 5004) |
-| `sources` | The inputs the stream carries, 1 to 8, in channel order |
-| `[send.format]` | `encoding` ("L24"), `sample_rate` (48000) and `frames_per_packet` (48, which is 1 ms) |
+If both are damaged, it starts empty and keeps them for you. Put your backup in place and restart.
 
-A fuller table of every field and rule is in [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).
+## Going back to an older version
 
-## Limits that refuse a file
+| The file's `version` | Written when | Read by |
+|---|---|---|
+| 3 | Nothing below applies | 0.1.0-alpha.2 and later |
+| 4 | The engine has a sound card (`virtual` or `null`) | 0.1.0-alpha.3 and later |
+| 5 | The engine has a location | 0.1.0-beta.3 and later |
 
-Names, labels and identities hold at most 255 characters and no control characters. A path's `sdp` holds at most 4096 bytes. At most 32 subscriptions and 16 sends. Two subscriptions on one output, a repeated id, a channel of 0, two sends with one group, or a send that takes an input the device does not have, all make the file unreadable.
+An older program does not read a newer file. It starts empty and leaves the file alone. The engine keeps the last file of each older version beside it: `patch.toml.v3`, `patch.toml.v4`. Stop the engine and copy that one over `patch.toml`. What changed since is lost.
 
-## A default send
-
-A store that has never had a send gets one, taking inputs 1 and 2 (or 1, if the device has one input), named after the computer. A migrated version 1 file is never given a send.
-
-## Frozen
-
-Version 2 will be frozen from the first beta, and the repository's tests already hold it to that. That means field names, types and meaning, the refusal rules and the file layout do not change within version 2. New optional fields may be added. Version 3 would only come when something cannot be added that way.
-
-Draws on: [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md).
+The format of versions 2, 3 and 4 is frozen.

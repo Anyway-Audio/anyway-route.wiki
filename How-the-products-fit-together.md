@@ -1,0 +1,58 @@
+# How the products fit together
+
+This page is for every Anyway product. Each does one job, and can be used alone.
+
+| Product | Its job | Newest release |
+|---|---|---|
+| [Anyway Stream](https://github.com/Anyway-Audio/anyway-stream/wiki) | **The audio.** Sends and receives AES67, keeps time with PTP | 0.1.0-beta.7 |
+| [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki) | **The control.** AES70: lets a program read and change a device | 0.1.0-beta.7 |
+| [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki) | **The routing.** Puts both to work: a web page, and an engine that remembers | 0.1.0-beta.3 |
+| [Anyway Clock](https://github.com/Anyway-Audio/anyway-clock/wiki) | **The time.** Makes a Raspberry Pi the network's clock | None yet |
+| [Anyway Base](https://github.com/Anyway-Audio/anyway-base) | **The shared parts,** for programmers. Nothing to install | None yet |
+
+## In one picture
+
+```
+     your browser, or any AES70 or NMOS controller
+                        |
+                        |  control: AES70  (Anyway Control)
+                        v
+     an Anyway Route engine on each computer
+     (keeps its own routes)
+                        |
+                        |  audio: AES67    (Anyway Stream)
+                        v
+     Dante devices in AES67 mode, other AES67 devices,
+     other Anyway computers
+                        ^
+                        |  time: PTP
+                        |
+     the best clock on the network:
+     a Dante device, a grandmaster, or Anyway Clock
+```
+
+## Which one do I want?
+
+| I want to | Take |
+|---|---|
+| Route audio from a web page | Route |
+| Play a computer's sound to the network | Route |
+| Test a network, or record a stream, from a terminal | Stream |
+| Write a program that sends or receives audio | Stream |
+| Build or control an AES70 device | Control |
+| Give the network one good clock | Clock, or any PTP grandmaster |
+
+You do not install Stream or Control to use Route. They are built in.
+
+## Who depends on whom
+
+- Route is built on Stream and Control.
+- Control uses one crate from Stream, for finding devices.
+- Stream needs none of the others.
+- Clock sets up and watches linuxptp and chrony. It works with any AES67 network.
+- Base will hold the crates that more than one product needs.
+
+## What none of them does
+
+- They do not control Dante devices.
+- They do not encrypt audio or control, and have no login. Use a network you trust.

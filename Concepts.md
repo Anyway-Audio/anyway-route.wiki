@@ -1,47 +1,45 @@
-# Concepts
+# Glossary
 
-A plain-language glossary for someone new to audio over IP and patching.
+The words of Anyway Route. Words of network audio in general, such as AES67, multicast and PTP, are in the [shared glossary](https://github.com/Anyway-Audio/anyway-stream/wiki/Concepts).
 
-**Patch.** The list of which stream goes where. "Stream A, channel 1, plays on output 3" is one line of a patch.
+**Alert.** Something wrong now. It clears by itself when it is right again.
 
-**Subscription.** A receiver's standing instruction: "listen to the stream with this name, and play channel 1 on output 3." In Anyway Route it is stored, so it survives a restart.
+**Anyway Card.** The virtual sound card on a Mac.
 
-**Send.** A stream the engine makes from its sound input device and puts on the network.
+**Channel map.** Which stream channel plays on which output.
 
-**Endpoint.** In AES70 terms, one end of a stream. A subscription is an input endpoint. A send is an output endpoint.
+**Conflict.** Two devices use one stream name, or one address.
 
-**Port.** In AES70 terms, one channel of the sound device. Outputs and inputs are ports.
+**Dropout.** A gap of 20 ms or more in what you hear.
 
-**Channel map.** Which stream channel goes to which output (or which input goes to which stream channel).
+**Endpoint.** AES70's word for a receive or a send.
 
-**Engine.** The program that runs in each endpoint. It holds the subscriptions, stores them, and brings streams back by itself.
+**Engine.** One computer running Anyway Route.
 
-**Controller.** A program that connects to the engine and changes the patch. Any AES70 controller can. Anyway Route's own app does not exist yet.
+**Event.** Something that happened. It stays in the log.
 
-**AES67.** The standard that carries the audio over the network. Dante devices can run in "AES67 mode". See the [Anyway Stream wiki](https://github.com/Anyway-Audio/anyway-stream/wiki).
+**Found, missing.** Found: the stream is on the network. Missing: it is not, and the engine keeps looking.
 
-**AES70 / OCA.** The standard that controls devices. Anyway Route uses its stream-connection classes wherever they fit. See the [Anyway Control wiki](https://github.com/Anyway-Audio/anyway-control/wiki).
+**History.** The engine's log, on the page and in `patch.log`.
 
-**OcaMediaTransportApplication.** The AES70 class that holds media stream endpoints. In Anyway Route it is the object with the role "Streams".
+**Leader, follower, rival.** See [Clocks and alarms](Clocks-and-alarms).
 
-**Extension class.** An AES70 class that a maker adds for things the standard has no place for. Anyway Route has one, `AnywayRouteSubscriptions`, for fine states, counts and history. It is provisional.
+**Location.** Where an engine is, such as "FOH Booth / Rack B". Set over AES70. The page does not show it yet.
 
-**SAP and SDP.** How streams announce themselves: an SDP text describes the stream, and SAP carries it on the network. The engine looks streams up by their session name.
+**Margin, headroom.** How much later packets could come before you would hear a gap.
 
-**Session name.** The name in a stream's SDP (its `s=` line). Anyway Route matches a subscription to a stream by this name, exactly.
+**Null card.** A sound card that nothing hears, for a computer with no sound.
 
-**Multicast group.** An address that many receivers can listen to. Anyway Route picks sends' groups in 239.69.0.1 to 239.69.255.254.
+**Output, input.** One channel out of, or into, the engine's sound device.
 
-**PTP, grandmaster, domain.** The network's shared clock, the device that keeps it, and its numbered group. With a send, the engine may serve a PTP clock of last resort if it is alone on a wired link.
+**Patch, patch file.** All of an engine's routes and sends, and the file that holds them.
 
-**Missing, found, receiving.** The engine's fine states of a subscription: looking for the stream, found but not yet playing, and playing.
+**Pinned.** Of a clock: forced to lead. Of an engine: started with `--pinned`, so nobody can change it.
 
-**Conflict.** Two sources carry the same stream name, or another origin announces a stream at a send's address.
+**Receive, subscription.** A standing order: "play that stream here". It is stored.
 
-**Dropout.** A gap of 20 ms or more in which audio was not played. Anyway Route writes one history line for each. (This threshold is provisional.)
+**Route.** One channel of a stream to one output. A square in the matrix.
 
-**History.** The engine's log of events, one line each, printed as it runs and written to a `.log` file beside the patch.
+**Second path.** The same stream over a second network.
 
-**Patch file.** `patch.toml`. See [Write a patch file](Write-a-patch-file).
-
-Draws on: [README.md](https://github.com/Anyway-Audio/anyway-route/blob/main/README.md), [docs/aes70.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/aes70.md), [docs/patch-file.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/patch-file.md). The definitions are plain wording, not quotations from any standard.
+**Send.** A stream the engine makes from its inputs.

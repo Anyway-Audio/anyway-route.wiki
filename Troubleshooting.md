@@ -1,0 +1,98 @@
+# Troubleshooting
+
+Find your symptom.
+
+| Symptom | Go to |
+|---|---|
+| The page does not open | [The page](#the-page-does-not-open) |
+| My Dante device's stream is missing | [Missing streams](#a-stream-is-not-listed) |
+| Another Anyway computer is missing | [Missing computers](#another-computer-is-not-listed) |
+| Routed, but I hear nothing | [Silence](#routed-but-silent) |
+| It plays for about a minute, stops, and comes back | [IGMP](#it-stops-after-about-a-minute-again-and-again) |
+| Clicks, gaps, red squares | [Dropouts](#dropouts) |
+| My send does not go out | [Sends](#a-send-does-not-go-out) |
+| Two leaders, or a clock alert | [Clocks and alarms](Clocks-and-alarms) |
+| My routes are gone | [Routes gone](#my-routes-are-gone) |
+| It will not start | [It will not start](#it-will-not-start) |
+
+## The page does not open
+
+1. **Use the address with numbers.** Many phones, ChromeOS, and browsers with "secure DNS" cannot open `.local` names. Nor can a browser installed as a Flatpak.
+2. **Find the address:**
+   - Linux, Raspberry Pi: `journalctl --user -u anyway-route -o cat | grep 'web:'`
+   - Mac: `grep 'web:' ~/Library/Logs/anyway-route/output.log`
+   - Or look for the computer in your router's list, and add `:8080`.
+3. **Same network?** Guest Wi-Fi and mobile data cannot reach it.
+4. **Is it running?** `systemctl --user status anyway-route`
+5. **Firewall:** open TCP 8080 and 65000 to 65001. See [Firewalls and switches](https://github.com/Anyway-Audio/anyway-stream/wiki/Firewalls-and-switches).
+6. **Another program on port 8080?** The log says so. Choose another port with `--web 8081`.
+
+## A stream is not listed
+
+- **"Dante only"** beside the device: it is seen, but sends no AES67. Do the [Dante steps](https://github.com/Anyway-Audio/anyway-stream/wiki/Dante-and-other-AES67-devices#dante-devices).
+- Wait a minute. Devices announce every 30 seconds or so.
+- The device must be on the same VLAN as the engine.
+- Open UDP 9875 and 5353, and IGMP.
+
+## Another computer is not listed
+
+- Both must have UDP 5353 open.
+- Wired and Wi-Fi on together? The engine uses one, the wired one. The log's `interface:` line says which.
+- No multicast on that network? Name it in the page's address: [Use the routing page](Use-the-routing-page#engines-the-page-does-not-find).
+
+## Routed, but silent
+
+1. Hold the pointer over the square. It says why.
+2. **Mac with the package:** sound goes to the Anyway Card, not to the speakers. See [The sound card](The-sound-card#mac).
+3. **Raspberry Pi OS Lite, installed with the install line:** it has no sound card unless you add `--card device`. See [Raspberry Pi](Install-on-a-Raspberry-Pi#3-install).
+4. Check the volume, and that the right output is used. `anyway-route devices` lists them, `--device` picks one.
+5. Is the sender sending silence? Play something you know into it.
+6. A clock alert? See [Clocks and alarms](Clocks-and-alarms).
+
+## It stops after about a minute, again and again
+
+The log says `stopped receiving after 72 s` and later `missing for 30 s: joining again`. The switch asks who still wants the stream (IGMP), and your firewall drops the question.
+
+- **Fedora, RHEL:** `sudo firewall-cmd --add-protocol=igmp && sudo firewall-cmd --permanent --add-protocol=igmp`
+- **Ubuntu, Debian with ufw:** `sudo ufw allow in proto igmp from any to 224.0.0.0/4`
+
+The engine warns about firewalld at its start. It does not check ufw in this version, and the ufw lines the package prints leave IGMP out.
+
+## Dropouts
+
+The history has a line for each gap of 20 ms or more. Then ask:
+
+- **Are packets lost?** (`lost` in the counts or the [metrics](Monitoring).) Look at cables, the switch and Wi-Fi.
+- **"Margin low"?** Packets come late. On the switch, turn on the AES67 profile, or quality of service.
+- **"Resyncing"?** The sound device and the stream disagree on time. Try another output device.
+- **At the sender?** Look at the sender's own history.
+
+## A send does not go out
+
+- **Wi-Fi?** Sends need a cable. `--send-on-wifi` allows it, with high latency.
+- **No clock?** With `--no-serve` and no other clock on the network, sends wait.
+- **No input?** Without the sound card, choose the input with `--input-device`.
+- **`conflict`?** Another device uses that address. Open the engine and click **NEW** beside the send.
+- **It was switched off after an update.** Since 0.1.0-beta.1 a send of the computer's own input, such as a microphone, is switched off once. Turn it on again if you want it.
+
+## My routes are gone
+
+The page shows "patch unreadable" or "patch recovered". See [The patch file](Write-a-patch-file#if-the-file-is-damaged). After going back to an older version: [the table there](Write-a-patch-file#going-back-to-an-older-version).
+
+## It will not start
+
+| It says | Do |
+|---|---|
+| Another engine uses the patch file | Stop the other one. Perhaps the service runs already |
+| The AES70 port is taken | The same, or `--port 65010` |
+| `Operation not permitted`, in a container | Add `--cap-add SYS_NICE --cap-add NET_BIND_SERVICE` |
+| It waits for an address | The cable is out, or the name after `--interface` is wrong |
+| `libasound.so.2: cannot open` | Install `libasound2` (Debian, Ubuntu), `libasound2t64` (their newest versions) or `alsa-lib` |
+
+## Check the network itself
+
+[`anyway doctor`](https://github.com/Anyway-Audio/anyway-stream/wiki/Troubleshooting#first-run-anyway-doctor), from Anyway Stream, tests the computer and the network and suggests fixes.
+
+## Still stuck
+
+Open an issue: <https://github.com/Anyway-Audio/anyway-route/issues>. Say what you did, and add the lines of the log. First replace addresses and names you want to keep private. Report security problems privately: [SECURITY.md](https://github.com/Anyway-Audio/anyway-route/blob/main/SECURITY.md).

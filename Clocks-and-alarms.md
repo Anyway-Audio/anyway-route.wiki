@@ -1,0 +1,83 @@
+# Clocks and alarms
+
+All audio devices on a network share one clock. New to that? Read [PTP clocks, simply](https://github.com/Anyway-Audio/anyway-stream/wiki/PTP-basics-and-domains) first.
+
+**Most people need to do nothing.** The best clock leads by itself.
+
+## The Clocks list
+
+| State | Meaning |
+|---|---|
+| **Leader** | The clock the others follow. There should be one |
+| **Follower** | Good |
+| **Locking** | Getting there. Wait some seconds |
+| **Idle** | This engine needs no clock now: it neither receives nor sends |
+| **Free-run** | On its own time, following nobody |
+| **Rival** | A second leader. A fault: see below |
+
+**Rank** 1/3 means the best of three. **Offset** is how far a clock is from the leader.
+
+## Roles
+
+| Role | When to use it |
+|---|---|
+| **Auto** | Almost always. A Dante device or a grandmaster leads ahead of it |
+| **Pinned primary** | You want this computer to lead, ahead of everything left automatic |
+| **Pinned backup** | It leads when the primary is gone |
+
+A pinned clock first follows the clock that leads now, and takes over once locked. So the time does not jump. Do not pin a computer if you own a real grandmaster.
+
+An engine leads only on a cable. `--no-serve` keeps it from ever leading. An engine that only receives does not lead unless it is pinned.
+
+## Two leaders
+
+The page marks one **Rival**, with a red line. Almost always a firewall is the cause: a computer that cannot hear the clock believes it is alone, and leads.
+
+1. On the computer marked Rival, open UDP 319 and 320: [Firewalls and switches](https://github.com/Anyway-Audio/anyway-stream/wiki/Firewalls-and-switches).
+2. Check that both are on one VLAN and in one domain.
+3. Restart that engine.
+
+## Alarms, and what to do
+
+**Fail** means something is not working. **Warn** means look when you can.
+
+### The clock
+
+| Alert | Level | What to do |
+|---|---|---|
+| Clock unlocked | Fail | Is the leader on? Is the firewall open? Is the domain the same? |
+| Unknown leader | Fail | A clock the page does not know leads. If it is yours, click **Trust leaders**. If not, find it and unplug it |
+| Leader by priority | Fail | Someone set a clock to win by its number, not its quality. Correct it if nobody meant to |
+| Leader thrashing | Fail | The leader changed 3 times in 10 minutes. Look for a loose cable, or two clocks that cannot hear each other |
+| Master contested | Fail | Two devices claim to be one clock. Look for a cloned machine |
+| Step held | Fail | Only with `--ptp-max-step`. The leader's time jumped and the engine did not follow. Check the leader, then restart the engine to accept the new time |
+| Leader changed | Warn | Normal after a restart. Clears after a minute |
+| Leader stepped | Warn | The leader's time jumped. Once is normal after it restarts |
+| Path delay jumped | Warn | The network path changed. Look for a loop, or a link that changed speed |
+| PTP excess traffic | Warn | More PTP than there should be. Look for a second clock, or a tool that floods the network |
+| Clock role set from another host | Warn | Someone changed a role from another computer. Was it you? |
+| Sync lost | Warn | Audio plays on by the last known time. See "Clock unlocked" if it stays |
+
+### The audio
+
+| Alert | Level | What to do |
+|---|---|---|
+| Silence | Fail | No packets. Is the sender on and wired? [Troubleshooting](Troubleshooting) |
+| Margin low | Warn | Packets arrive only just in time. Check the switch and Wi-Fi |
+| Resyncing | Warn | The sound device and the stream disagree on time. Try another device |
+
+### The engine
+
+| Alert | Level | What to do |
+|---|---|---|
+| Patch unreadable | Fail | It runs with no routes. Restore a copy: [The patch file](Write-a-patch-file#if-the-file-is-damaged) |
+| Patch recovered | Warn | It used the copy before the last change. Check your last change |
+| Patch edited | Warn | Someone edited the file by hand. Fine, if it was you |
+| Changes not kept | Warn | Started with `--read-only`. Changes go at a restart |
+| Pinned | Info | Started with `--pinned`. Changes are refused on purpose |
+| Streams seen full, devices found full | Warn | More than 1024 on the network. The rest are not listed |
+| Keys not announced | Warn | Others may not find this engine. Restart it, and report it |
+
+**Trust leaders** is kept by your browser only. It stops the alarm. It does not stop an engine from following a clock.
+
+The exact rules and times: [docs/aes70.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/aes70.md#health-and-alerts). Alerts in your own monitoring: [Monitoring](Monitoring).

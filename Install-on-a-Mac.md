@@ -1,84 +1,64 @@
 # Install on a Mac
 
-For a Mac with Apple silicon (M1 or later). Anyway Route runs as your user while you are logged in, and plays through your Mac's sound output.
+For a Mac with Apple silicon (M1 or later). It runs while you are logged in.
 
-## You need
+Connect the Mac to the audio network by cable. A USB or Thunderbolt adapter is fine.
 
-- The Mac connected to your audio network **by an Ethernet cable** (a USB or Thunderbolt Ethernet adapter is fine). On Wi-Fi it can receive and serve the page, but it will not send.
-- Speakers or headphones on the Mac.
+## Pick one way
 
-## 1. Install Anyway Route
+| Way | You get |
+|---|---|
+| **The installer package** | The program **and** the Anyway Card, a sound device every program can use. What is routed to this Mac goes to the card, **not to the speakers** |
+| **Homebrew** or **the install line** | The program only. It plays on the Mac's own sound output |
 
-**If you use [Homebrew](https://brew.sh)**, in Terminal:
+Use one of them, not two.
+
+### The installer package
+
+Download `anyway-route-0.1.0-beta.3-aarch64-apple-darwin.pkg` from the [releases page](https://github.com/Anyway-Audio/anyway-route/releases) and open it. It is signed and notarized by Apple. All sound stops for a moment while it installs, because Core Audio restarts.
+
+### Homebrew
 
 ```
 brew install anyway-audio/tap/anyway-route
 brew services start anyway-route
 ```
 
-It starts now and at each login. Its routing page's address: `grep 'web:' "$(brew --prefix)/var/log/anyway-route.log"`. Then go on at step 2. (Use one way of installing, not both.)
-
-**Otherwise**, open **Terminal** (in Applications, Utilities), copy this line into it and press Return:
+### The install line
 
 ```
 curl -fsSL https://raw.githubusercontent.com/Anyway-Audio/anyway-route/main/scripts/install.sh | sh
 ```
 
-It downloads Anyway Route, checks it, installs it in your home folder and starts it. It does not ask for your password.
+It does not ask for your password.
 
-At the end it prints where the routing page is, for example:
+## Allow it on the network
+
+macOS may ask to let *anyway-route* find devices on your local network. Click **Allow**. If the firewall is on, allow incoming connections too.
+
+Missed it? System Settings, **Privacy & Security**, **Local Network**: turn on *anyway-route*.
+
+## Find the page
+
+The install line prints it. Otherwise:
 
 ```
-The routing page, in a browser on a phone or computer on this network:
-  http://192.0.2.10:8080/   (by address: always works)
-  http://My-Mac.local:8080/   (by name)
-  http://anyway.local:8080/   (by name: whichever Anyway Route engine holds it)
+grep 'web:' ~/Library/Logs/anyway-route/output.log              # package or install line
+grep 'web:' "$(brew --prefix)/var/log/anyway-route.log"         # Homebrew
 ```
 
-**Write down or bookmark the first address** (yours will have other numbers). The names are easier, but some phones, ChromeOS, and Chrome with *Use secure DNS* turned on cannot open them; the address always works.
+Next: [Your first route](Your-first-route), or [The sound card](The-sound-card).
 
-Anyway Route now starts by itself each time you log in.
+## Look after it
 
-## 2. Allow it on the network
+| To | Do |
+|---|---|
+| Update | Open the newer package, run the install line again, or `brew upgrade anyway-route && brew services restart anyway-route` |
+| See what it does | `tail -n 40 ~/Library/Logs/anyway-route/output.log` |
+| Restart | `launchctl kickstart -k gui/$(id -u)/audio.anyway.route` |
+| Stop until the next login | `launchctl bootout gui/$(id -u)/audio.anyway.route` |
+| Remove (install line) | The install line with `\| sh -s -- --uninstall` at its end |
+| Remove (Homebrew) | `brew services stop anyway-route && brew uninstall anyway-route` |
+| Remove (package) | `sudo sh /usr/local/share/anyway-route/uninstall.sh` |
 
-macOS may ask once:
-
-- **"anyway-route" would like to find and connect to devices on your local network**: click **Allow**.
-- **Do you want the application "anyway-route" to accept incoming network connections?** (only if the macOS firewall is on): click **Allow**.
-
-If you missed it: System Settings, **Privacy & Security**, **Local Network**, and turn on *anyway-route*.
-
-## 3. Check it is running
-
-Open the first address (the one with numbers) in Safari or any browser. You should see the routing page, with this Mac's name on it.
-
-If the page does not open, see [Troubleshooting](Your-first-route#troubleshooting).
-
-Next: [Your first route](Your-first-route).
-
-## The Anyway Card: a sound card for any program
-
-The installer package (`anyway-route-<version>-aarch64-apple-darwin.pkg` on the [releases page](https://github.com/Anyway-Audio/anyway-route/releases), from 0.1.0-alpha.6; signed and notarized) also installs the **Anyway Card**, a sound device every program on the Mac can play to and record from. Installing it restarts Core Audio, so every program's sound stops for a moment. The install line and Homebrew do not install the card. Run the engine with `--card virtual` (or choose the virtual card on the routing page) and set the number of outputs and inputs there: what a program plays to "Anyway Card" can then be sent to the network, and what the engine receives can be recorded from it. Without it the Mac plays through its sound output and sends from its sound input, as above. More in [the virtual card](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/virtual-card.md#macos-the-anyway-card).
-
-## About signing
-
-Since 0.1.0-alpha.4 the program in each release is signed with a Developer ID (Apple's hardened runtime), and the installer package (`anyway-route-<version>-aarch64-apple-darwin.pkg`) is signed, notarized by Apple and stapled. The install line and Homebrew download with `curl`, so macOS does not mark the program as downloaded and it runs without a warning. To install by hand from the [releases page](https://github.com/Anyway-Audio/anyway-route/releases), use the package, which also installs the Anyway Card: a bare program cannot carry a stapled ticket, so for the program from the `.tar.gz` downloaded with a browser macOS looks the ticket up online. (A person opening the package on a Mac has not been tried yet; the release workflow checks it with `spctl`.)
-
-## Update or remove
-
-- **Update:** run the install line of step 1 again (Homebrew: `brew upgrade anyway-route`, then `brew services restart anyway-route`).
-- **See what it is doing:** `tail -n 40 ~/Library/Logs/anyway-route/output.log`
-- **Restart it:** `launchctl kickstart -k gui/$(id -u)/audio.anyway.route`
-- **Stop it until the next login:** `launchctl bootout gui/$(id -u)/audio.anyway.route`
-- **Remove it:**
-
-  ```
-  curl -fsSL https://raw.githubusercontent.com/Anyway-Audio/anyway-route/main/scripts/install.sh | sh -s -- --uninstall
-  ```
-
-  Homebrew: `brew services stop anyway-route && brew uninstall anyway-route`.
-
-  Your routing is kept in `~/Library/Application Support/Anyway Route` in case you install it again.
-
-
-This page mirrors [docs/getting-started/macos.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/getting-started/macos.md) in the repository; if they differ, the repository is right.
+Your routes stay in `~/Library/Application Support/Anyway Route`.
