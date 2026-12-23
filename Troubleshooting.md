@@ -50,6 +50,22 @@ Find your symptom.
 5. Is the sender sending silence? Play something you know into it.
 6. A clock alert? See [Clocks and alarms](Clocks-and-alarms).
 
+## An alert says "address taken" or "unit replaced"
+
+The device of this route is gone, or another one may have its place. "Address taken" is silent, "unit replaced" plays. One press settles it: [Is it still the same device?](Use-the-routing-page#is-it-still-the-same-device)
+
+## Two computers show as one
+
+They were made from one disk image, so both have the same device ID. An alert, "same device ID", names the other. On one of them:
+
+1. Stop the engine.
+2. Delete the file `device-id`, beside [the patch file](Run-the-engine#where-things-are).
+3. Start the engine.
+
+## Two engines are out of step
+
+Do both run the same version? An engine of 0.1.0-beta.3 or older is 25 ms out of step with a newer one. Update them together.
+
 ## It stops after about a minute, again and again
 
 The log says `stopped receiving after 72 s` and later `missing for 30 s: joining again`. The switch asks who still wants the stream (IGMP), and your firewall drops the question.
@@ -57,7 +73,7 @@ The log says `stopped receiving after 72 s` and later `missing for 30 s: joining
 - **Fedora, RHEL:** `sudo firewall-cmd --add-protocol=igmp && sudo firewall-cmd --permanent --add-protocol=igmp`
 - **Ubuntu, Debian with ufw:** `sudo ufw allow in proto igmp from any to 224.0.0.0/4`
 
-The engine warns about firewalld at its start. It does not check ufw in this version, and the ufw lines the package prints leave IGMP out.
+From 0.1.0-beta.5 the engine warns about ufw at its start too, not only about firewalld. Did you set up ufw with an older version? Its lines left IGMP out: add the line above.
 
 ## Dropouts
 
@@ -65,16 +81,22 @@ The history has a line for each gap of 20 ms or more. Then ask:
 
 - **Are packets lost?** (`lost` in the counts or the [metrics](Monitoring).) Look at cables, the switch and Wi-Fi.
 - **"Margin low"?** Packets come late. On the switch, turn on the AES67 profile, or quality of service.
+- **"The input device stopped for about 950 ms"?** The sound card of the sender was interrupted, and its sends were silent for that time. Keep heavy work off that computer, or try another sound device. The history says this from 0.1.0-beta.5, for a sound device that the engine opens directly.
+- **Packets arrive, but nothing plays?** From 0.1.0-beta.5 that counts as a dropout too, and the history says so after 2 seconds. Look at the sound device of the computer that plays.
 - **"Resyncing"?** The sound device and the stream disagree on time. Try another output device.
 - **At the sender?** Look at the sender's own history.
 
 ## All sends fall silent for a second (Linux)
 
-This is a known fault of Anyway Route on Linux, a Raspberry Pi included. **No release of Anyway Route has the mending yet.**
+This was a fault of Anyway Route on Linux, a Raspberry Pi included, **up to 0.1.0-beta.4**. Update to 0.1.0-beta.5, then [change the engine over](Install-on-Linux#look-after-it).
 
-What you notice: every send of that computer stops at the same moment, for about a second, and comes back by itself. The log says nothing. It comes when the computer sends more than one stream from a sound card that it opens directly. The more streams for each processor core, the more often: on a Raspberry Pi 5 with six streams, about every five minutes.
+What you noticed: every send of that computer stops at the same moment, for about a second, and comes back by itself. The log says nothing. It comes when the computer sends more than one stream from a sound card that it opens directly. The more streams for each processor core, the more often: on a Raspberry Pi 5 with six streams, about every five minutes.
 
-Until it is mended, send fewer streams from one computer. That makes it rarer.
+Cannot update yet? Send fewer streams from one computer. That makes it rarer.
+
+## What I receive goes back out to the network (Linux)
+
+This was a fault of [the sound card](The-sound-card#linux) **up to 0.1.0-beta.4**. It could happen when you, or a program, moved the stream "network to speakers" into the card itself. Update to 0.1.0-beta.5, then change the engine over.
 
 ## A send does not go out
 

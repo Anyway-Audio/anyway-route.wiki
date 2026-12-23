@@ -39,10 +39,23 @@ systemctl --user restart anyway-route
 | `--read-only` | Take changes, keep none of them |
 | `--pinned` | Take no changes. The patch file decides |
 | `--web 8080`, `--no-web` | The page's port, or no page |
+| `--no-page` | Serve no page, but let the page of another engine control this one. For a small device |
 
 `anyway-route run --help` lists every one.
 
-> **Security: do you use `--dns-server` and `--dns-domain`?** Not on a network you do not trust: in Anyway Route 0.1.0-beta.3 and older, somebody on it could forge the server's answers and put streams of their own in the list. The rest: [Anyway Stream's wiki](https://github.com/Anyway-Audio/anyway-stream/wiki/Receive-a-stream#if-you-use---dns-domain).
+> **Security: do you use `--dns-server` and `--dns-domain`?** Not on a network you do not trust: in Anyway Route 0.1.0-beta.3 and older, somebody on it could forge the server's answers and put streams of their own in the list. 0.1.0-beta.5 checks the answers: update. The rest: [Anyway Stream's wiki](https://github.com/Anyway-Audio/anyway-stream/wiki/Receive-a-stream#if-you-use---dns-domain).
+
+## Memory limits
+
+This is for engines that run as a system service on a small board.
+
+**Did you set `MemoryHigh=`? Take it out.** Our own guide advised it before. An engine that needs a little more is not restarted but held up, and can fall silent for good.
+
+1. `sudo systemctl edit anyway-route`
+2. Delete the line with `MemoryHigh=`, and save.
+3. `sudo systemctl restart anyway-route`
+
+`MemoryMax=` may stay, but not under `160M`. Past it, the engine is ended and started again.
 
 ## By hand
 

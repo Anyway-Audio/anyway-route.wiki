@@ -14,12 +14,13 @@ What Anyway Route has been run with. Each line is what was seen once, on one sma
 | Raspberry Pi 5 sending to a Linux laptop | Tested | 58.6 minutes. 3 short dropouts, likely from the test signal's own feed |
 | Restarting the sending engine | Tested | Playing again after 3.4 s |
 | Linux playing a Dante device | No | |
-| Any hardware device playing an engine's send | No | |
+| Two Dante AVIO adapters playing a Raspberry Pi 5 | Tested, short | Four mono streams for 60 s without a break. With a development version of 22 December, not with 0.1.0-beta.5 itself |
+| Any other hardware playing an engine's send | No | |
 | A power cut | No | |
 | Two real networks (ST 2022-7) | No | Inside one computer only |
 | Sample rates other than 48 kHz | No | |
 
-These ran on earlier versions. 0.1.0-beta.3 itself has run in automatic tests and in containers.
+These ran on earlier versions. 0.1.0-beta.5 itself has run in automatic tests.
 
 ## Systems
 

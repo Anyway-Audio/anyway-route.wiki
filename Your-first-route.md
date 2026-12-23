@@ -26,6 +26,8 @@ A stream can take up to a minute to appear.
 
 ## 3. Click where they meet
 
+The page must say **Unlocked** at the top. If it says Locked, press the word: a phone always starts Locked.
+
 Click the square where channel 1 of the stream meets output 1 of the computer you want to hear it on. Do the same for channel 2 and output 2.
 
 A solid black square plays. Red means routed but not well: hold the pointer over it to see why.

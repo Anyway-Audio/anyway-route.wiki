@@ -36,4 +36,5 @@ Pull one cable while it plays. You should hear nothing, and the history says `pa
 - The two paths may differ by up to 10 ms.
 - `path 2 down: what it brings disagrees with path 1` means the second address carries another stream.
 - The clock runs on the first network only.
-- NMOS shows the second path, and cannot set it yet.
+- NMOS can set the second path, from 0.1.0-beta.5. It must be the same stream's.
+- The engine takes a second path only from a sender whose packets are those of the first.

@@ -37,6 +37,8 @@ Ready-made alert rules: [docs/prometheus-alerts.yml](https://github.com/Anyway-A
 | Is a route silent? | `anyway_route_subscription_silent` is 1 |
 | Is audio lost? | `anyway_route_subscription_packets_lost_total` rises |
 | Did listeners hear a gap? | `anyway_route_subscription_dropouts_total` rises |
+| Did the sender's sound card stop? | `anyway_route_input_device_stops_total` rises |
+| Did packets arrive and not play? | `anyway_route_subscription_unplayed_longest_seconds` is high |
 | How close is it to a gap? | `anyway_route_subscription_headroom_seconds` nears 0 |
 | Is the clock locked? | `anyway_route_clock_locked` is 1 |
 | Does the leader keep changing? | `anyway_route_clock_leader_changes_total` rises |

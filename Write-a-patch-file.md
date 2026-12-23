@@ -60,7 +60,7 @@ sample_rate = 48000
 frames_per_packet = 48
 ```
 
-This file was read by the released crate, version 0.1.0-beta.3.
+This file was read by the released crate, version 0.1.0-beta.5.
 
 | Field | Meaning |
 |---|---|

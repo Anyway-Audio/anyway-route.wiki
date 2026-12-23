@@ -99,6 +99,8 @@ Next: [Your first route](Your-first-route).
 | To | Do |
 |---|---|
 | Update | The install line again, or `sudo dnf upgrade`, `sudo apt update && sudo apt upgrade`, `sudo pacman -Syu` |
+| Change over to the new version | `systemctl --user restart anyway-route`. The sound stops for a few seconds |
+| Ask which version runs | `anyway-route status` |
 | See what it does | `journalctl --user -u anyway-route -e` |
 | Stop, start | `systemctl --user stop anyway-route`, `systemctl --user start anyway-route` |
 | Remove (package) | `sudo dnf remove`, `sudo apt remove` or `sudo pacman -R`, with the package's name |
@@ -108,6 +110,10 @@ Next: [Your first route](Your-first-route).
 curl -fsSL https://raw.githubusercontent.com/Anyway-Audio/anyway-route/main/scripts/install.sh | sh -s -- --uninstall
 ```
 
-Your routes stay in `~/.config/anyway-route`. **Going from the install line to a package:** run that command first.
+Your routes stay in `~/.config/anyway-route`. **An update stops nothing,** from 0.1.0-beta.5. The engine goes on with the old version until you change it over, so you choose when. The update prints the command. For a system service, it is `sudo systemctl restart anyway-route`.
+
+**Going from the install line to a package:** run that command first.
+
+**Who built the file you downloaded?** From 0.1.0-beta.5 you can check that our release workflow did: [Checking a download](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/verifying-downloads.md).
 
 Options such as another interface: [Run the engine](Run-the-engine#give-the-service-options).

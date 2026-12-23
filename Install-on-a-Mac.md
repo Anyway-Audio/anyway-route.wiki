@@ -15,7 +15,7 @@ Use one of them, not two.
 
 ### The installer package
 
-Download `anyway-route-0.1.0-beta.3-aarch64-apple-darwin.pkg` from the [releases page](https://github.com/Anyway-Audio/anyway-route/releases) and open it. It is signed and notarized by Apple. All sound stops for a moment while it installs, because Core Audio restarts.
+Download `anyway-route-0.1.0-beta.5-aarch64-apple-darwin.pkg` from the [releases page](https://github.com/Anyway-Audio/anyway-route/releases) and open it. It is signed and notarized by Apple. All sound stops for a moment while it installs, because Core Audio restarts.
 
 ### Homebrew
 
@@ -53,7 +53,7 @@ Next: [Your first route](Your-first-route), or [The sound card](The-sound-card).
 
 | To | Do |
 |---|---|
-| Update | Open the newer package, run the install line again, or `brew upgrade anyway-route && brew services restart anyway-route` |
+| Update | Open the newer package, run the install line again and type what it prints, or `brew upgrade anyway-route && brew services restart anyway-route` |
 | See what it does | `tail -n 40 ~/Library/Logs/anyway-route/output.log` |
 | Restart | `launchctl kickstart -k gui/$(id -u)/audio.anyway.route` |
 | Stop until the next login | `launchctl bootout gui/$(id -u)/audio.anyway.route` |

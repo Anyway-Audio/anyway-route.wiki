@@ -4,19 +4,19 @@ For Rust programmers. Most people want the `anyway-route` program, not these.
 
 | Crate | What it holds |
 |---|---|
-| [`anyway-route-core`](https://docs.rs/anyway-route-core/0.1.0-beta.3) | The patch, the patch file, the history, the routing logic and the AES70 face. No sound device needed. Without the feature `engine` it builds for a web page |
-| [`anyway-route`](https://docs.rs/anyway-route/0.1.0-beta.3) | The engine: receives, plays and sends |
+| [`anyway-route-core`](https://docs.rs/anyway-route-core/0.1.0-beta.5) | The patch, the patch file, the history, the routing logic and the AES70 face. No sound device needed. Without the feature `engine` it builds for a web page |
+| [`anyway-route`](https://docs.rs/anyway-route/0.1.0-beta.5) | The engine: receives, plays and sends |
 | [`anyway-route-cli`](https://crates.io/crates/anyway-route-cli) | The program |
 
 Rust 1.95 or later. Name the exact version, as any beta may change the API:
 
 ```
-cargo add anyway-route-core@=0.1.0-beta.3
+cargo add anyway-route-core@=0.1.0-beta.5
 ```
 
 ## Read a patch file
 
-Compiled and run against 0.1.0-beta.3:
+Compiled and run against 0.1.0-beta.5:
 
 ```rust
 use anyway_route_core::store::{Loaded, Store, default_path};

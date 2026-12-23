@@ -20,6 +20,7 @@ You have the card if you installed `anyway-route-desktop`, or used the install l
 | **Input: Anyway Route (studio): from network** | Record what is routed to this computer |
 
 - **You also hear it on the speakers.** The first two outputs play on your normal sound output too. To stop that, add `--no-speakers`.
+- **To hear it on another output,** make that one the default output. The sound follows.
 - It never becomes your default device by itself.
 - It needs PipeWire 0.3.49 or later. Playing on the speakers too needs 0.3.64.
 
