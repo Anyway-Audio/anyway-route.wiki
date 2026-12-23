@@ -42,6 +42,8 @@ systemctl --user restart anyway-route
 
 `anyway-route run --help` lists every one.
 
+> **Security: do you use `--dns-server` and `--dns-domain`?** Not on a network you do not trust: in Anyway Route 0.1.0-beta.3 and older, somebody on it could forge the server's answers and put streams of their own in the list. The rest: [Anyway Stream's wiki](https://github.com/Anyway-Audio/anyway-stream/wiki/Receive-a-stream#if-you-use---dns-domain).
+
 ## By hand
 
 ```

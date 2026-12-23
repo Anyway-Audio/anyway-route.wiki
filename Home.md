@@ -8,6 +8,8 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 
 **Newest release: 0.1.0-beta.3.** It is a beta: it works, and it will change.
 
+> **A known fault:** in 0.1.0-beta.3 and older, if a computer stands still for about a second and a half while it plays, its sound can go away for seconds, again and again. Anyway Route 0.1.0-beta.4 will bring the mending.
+
 ## Start here
 
 | I want to... | Page |
