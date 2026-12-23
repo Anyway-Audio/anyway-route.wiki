@@ -10,6 +10,7 @@ Find your symptom.
 | Routed, but I hear nothing | [Silence](#routed-but-silent) |
 | It plays for about a minute, stops, and comes back | [IGMP](#it-stops-after-about-a-minute-again-and-again) |
 | Clicks, gaps, red squares | [Dropouts](#dropouts) |
+| Everything I send falls silent for a second (Linux) | [All sends fall silent](#all-sends-fall-silent-for-a-second-linux) |
 | My send does not go out | [Sends](#a-send-does-not-go-out) |
 | Two leaders, or a clock alert | [Clocks and alarms](Clocks-and-alarms) |
 | My routes are gone | [Routes gone](#my-routes-are-gone) |
@@ -66,6 +67,14 @@ The history has a line for each gap of 20 ms or more. Then ask:
 - **"Margin low"?** Packets come late. On the switch, turn on the AES67 profile, or quality of service.
 - **"Resyncing"?** The sound device and the stream disagree on time. Try another output device.
 - **At the sender?** Look at the sender's own history.
+
+## All sends fall silent for a second (Linux)
+
+This is a known fault of Anyway Route on Linux, a Raspberry Pi included. **No release of Anyway Route has the mending yet.**
+
+What you notice: every send of that computer stops at the same moment, for about a second, and comes back by itself. The log says nothing. It comes when the computer sends more than one stream from a sound card that it opens directly. The more streams for each processor core, the more often: on a Raspberry Pi 5 with six streams, about every five minutes.
+
+Until it is mended, send fewer streams from one computer. That makes it rarer.
 
 ## A send does not go out
 
