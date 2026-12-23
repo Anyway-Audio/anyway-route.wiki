@@ -25,20 +25,10 @@ AES67 is an open standard: any maker's device can carry audio to any other's. In
 
 ## Why the AGPL
 
-- **Not the MPL,** which earlier releases had. It keeps changes to its own files open, but lets them be built into a closed firmware. That is the walled garden again.
+- **For the whole program, not file by file.** A licence that only keeps its own files open lets them be built into a closed firmware. That is the walled garden again.
 - **Affero, not the plain GPL.** Network audio gear is used over the network. A changed version that people reach that way is shared too.
 - **Version 3** asks for what is needed to install a changed version on a consumer device. It also lets the project keep its names out of the licence (section 7(e)).
 - **"Or later"** lets the licence keep up without asking everyone again.
-
-| Part | AGPL-3.0-or-later | Before that |
-|---|---|---|
-| Stream | From 0.1.0-beta.3 | MPL-2.0 from 0.1.0-alpha.3, MIT or Apache-2.0 earlier |
-| Control | From 0.1.0-alpha.7 | MPL-2.0 from 0.1.0-alpha.3, MIT or Apache-2.0 earlier |
-| Route | From its first release | Its source before the change stays MPL-2.0 |
-| Clock | From the start | |
-| Base | From the start | Crates released by Anyway Stream keep their licence |
-
-A release keeps the licence it was published under.
 
 ## For makers
 
