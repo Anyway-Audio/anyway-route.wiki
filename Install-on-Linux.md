@@ -4,7 +4,7 @@ For 64-bit Intel, AMD and ARM computers. Use **one** of the ways below, not two.
 
 | Your system | Use |
 |---|---|
-| Any of them, quickest | [The install line](#the-install-line) |
+| Fedora, Debian 12+, Ubuntu 22.04+, Arch: quickest | [The install line](#the-install-line) |
 | Fedora, RHEL 9, AlmaLinux 9, Rocky Linux 9 | [dnf](#fedora-and-rhel-9-family-dnf) |
 | Debian 12+, Ubuntu 22.04+ | [apt](#debian-and-ubuntu-apt) |
 | Arch | [pacman](#arch-pacman) |
@@ -18,6 +18,8 @@ For 64-bit Intel, AMD and ARM computers. Use **one** of the ways below, not two.
 ```
 curl -fsSL https://raw.githubusercontent.com/Anyway-Audio/anyway-route/main/scripts/install.sh | sh
 ```
+
+It needs glibc 2.35 or later, or Alpine. RHEL 9, AlmaLinux 9 and Rocky Linux 9 have an older one: use [dnf](#fedora-and-rhel-9-family-dnf) there.
 
 It installs in your home folder and starts at boot. It asks for your password once, to let the program keep time (PTP ports 319 and 320, real-time priority) and, on Fedora, to open the firewall. On PipeWire desktops it sets up the sound card.
 
