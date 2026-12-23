@@ -6,6 +6,15 @@ One computer with Anyway Route, a browser, and something that sends AES67.
 **Does it replace Dante Controller?**
 No. It cannot change a Dante device. You use Dante Controller to turn AES67 on, and to point a Dante receiver at a stream.
 
+**How is it different from Dante?**
+Dante, from Audinate, is a complete system: its own protocol, chips and modules that makers build in, and Dante Controller for routing. Many Dante devices can also speak AES67. Anyway Audio is open code on open standards only, and works with Dante devices through that AES67 mode.
+
+**And from Dante Via?**
+Dante Via, also from Audinate, puts the programs and audio devices of a Mac or Windows computer on a Dante network. Anyway Route with its [sound card](The-sound-card) does a similar job for an AES67 network, on Linux, a Raspberry Pi and a Mac.
+
+**And from RAVENNA?**
+RAVENNA, from ALC NetworX, is a technology that makers build into their devices. Those can exchange AES67 streams. Anyway Stream finds RAVENNA sessions. No RAVENNA device has been tried yet.
+
 **Can a Dante device play what Anyway Route sends?**
 It should: the stream is an AES67 stream like any other, and an AVIO has played one from Anyway Stream. Nobody has recorded it with Anyway Route yet.
 

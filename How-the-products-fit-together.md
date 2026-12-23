@@ -53,6 +53,10 @@ You do not install Stream or Control to use Route. They are built in.
 - Clock sets up and watches linuxptp and chrony. It works with any AES67 network.
 - Base holds the crates that more than one product needs. Stream takes them from there since 0.1.0-beta.9, and Control since 0.1.0-beta.8. Route and Clock move over with their next releases.
 
+## The crates of Anyway Base
+
+`anyway-dns`, `anyway-stream-proto`, `anyway-ptp-servo`, `anyway-conformance`, `anyway-clock-discipline`, `anyway-link-core`, `anyway-http` and `anyway-trust`. What each does: [its README](https://github.com/Anyway-Audio/anyway-base#readme).
+
 ## What none of them does
 
 - They do not control Dante devices.

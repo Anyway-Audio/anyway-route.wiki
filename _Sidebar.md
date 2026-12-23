@@ -47,4 +47,5 @@
 **The family**
 
 - [How the products fit together](How-the-products-fit-together)
+- [About the project](About-the-project)
 - [Stream](https://github.com/Anyway-Audio/anyway-stream/wiki) · [Control](https://github.com/Anyway-Audio/anyway-control/wiki) · [Clock](https://github.com/Anyway-Audio/anyway-clock/wiki)

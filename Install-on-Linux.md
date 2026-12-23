@@ -29,7 +29,7 @@ sudo dnf copr enable anyway-audio/anyway-route
 sudo dnf install anyway-route-desktop
 ```
 
-Then open the firewall: [Firewalls and switches](https://github.com/Anyway-Audio/anyway-stream/wiki/Firewalls-and-switches#firewalld-fedora-rhel).
+The packages come from Fedora's COPR, which builds and signs them. Then open the firewall: [Firewalls and switches](https://github.com/Anyway-Audio/anyway-stream/wiki/Firewalls-and-switches#firewalld-fedora-rhel).
 
 ## Debian and Ubuntu: apt
 
@@ -87,6 +87,7 @@ Run the `setcap` line it prints, after each upgrade too. It needs the system's A
 
 ```
 journalctl --user -u anyway-route -o cat | grep 'web:'
+grep 'web:' "$(brew --prefix)/var/log/anyway-route.log"      # Homebrew
 ```
 
 Next: [Your first route](Your-first-route).
