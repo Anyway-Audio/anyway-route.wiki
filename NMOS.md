@@ -21,6 +21,8 @@ Without `--nmos-registry` it looks for a registry by multicast DNS. With none on
 
 Connect by giving a Receiver the Sender's description, or its ID when a registry is used. A change made here appears on the routing page, and the other way round.
 
+**No controller at hand?** Anyway Control has [one for a terminal](https://github.com/Anyway-Audio/anyway-control/wiki/NMOS-in-your-program#a-controller-for-a-terminal), in its source.
+
 ## Who may connect
 
 This computer, its subnet, and networks you add with `--nmos-allow 198.51.100.0/24`. A control page in a browser needs `--nmos-allow-origin http://192.0.2.60:8080`.
