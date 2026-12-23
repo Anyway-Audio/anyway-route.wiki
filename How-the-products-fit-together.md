@@ -8,7 +8,7 @@ This page is for every Anyway product. Each does one job, and can be used alone.
 | [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki) | **The control.** AES70: lets a program read and change a device | 0.1.0-beta.11 |
 | [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki) | **The routing.** Puts both to work: a web page, and an engine that remembers | 0.1.0-beta.3 |
 | [Anyway Clock](https://github.com/Anyway-Audio/anyway-clock/wiki) | **The time.** Makes a Raspberry Pi the network's clock | None yet |
-| [Anyway Base](https://github.com/Anyway-Audio/anyway-base) | **The shared parts,** for programmers. Nothing to install | 0.1.0-beta.12 |
+| [Anyway Base](https://github.com/Anyway-Audio/anyway-base) | **The shared parts,** for programmers. Nothing to install | 0.1.0-beta.13 |
 
 ## In one picture
 
