@@ -39,6 +39,8 @@ systemctl --user restart anyway-route
 | `--read-only` | Take changes, keep none of them |
 | `--pinned` | Take no changes. The patch file decides |
 | `--web 8080`, `--no-web` | The page's port, or no page |
+| `--profile small` | For a device with little memory. [Below](#small-devices) |
+| `--watchdog-sound 10` | Start again when the sound card has stood still for 10 seconds. Only as a service, and not for a sound device that the engine opens directly |
 | `--no-page` | Serve no page, but let the page of another engine control this one. For a small device |
 
 `anyway-route run --help` lists every one.
@@ -56,6 +58,21 @@ This is for engines that run as a system service on a small board.
 3. `sudo systemctl restart anyway-route`
 
 `MemoryMax=` may stay, but not under `160M`. Past it, the engine is ended and started again.
+
+On Linux, the system service also keeps its memory from being moved to the disk, from 0.1.0-beta.6. As your own user it mostly may not, and says so once at the start. [How to allow it](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.6/docs/service.md).
+
+## Small devices
+
+`--profile small` makes the engine hold less. It takes at most 31 MB, against 221 MB (measured on a PC and on a Raspberry Pi 5, with everything full).
+
+| | Small | Ordinary |
+|---|---|---|
+| Streams played | 8 | 32 |
+| Sends | 4 | 16 |
+| Devices listed | 128 | 1,024 |
+| Controllers at once | 6 | 16 |
+
+If your patch has more, the first ones run. An alert names the others, and the patch file stays as it is.
 
 ## By hand
 

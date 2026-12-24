@@ -13,14 +13,16 @@ What Anyway Route has been run with. Each line is what was seen once, on one sma
 | A song through Route's sound card, heard on another computer | Tested | More than once, by ear. Not measured |
 | Raspberry Pi 5 sending to a Linux laptop | Tested | 58.6 minutes. 3 short dropouts, likely from the test signal's own feed |
 | Restarting the sending engine | Tested | Playing again after 3.4 s |
-| Linux playing a Dante device | No | |
-| Two Dante AVIO adapters playing a Raspberry Pi 5 | Tested, short | Four mono streams for 60 s without a break. With a development version of 22 December, not with 0.1.0-beta.5 itself |
+| A Dante AVIO, through a Raspberry Pi 5, to two Dante AVIOs | Tested | 3 hours, 10.8 million packets on each line, none lost and no silence. With a test version just before 0.1.0-beta.5. Checked on the network, not at the adapters' outputs |
+| The same with 0.1.0-beta.5, six lines | Running | More than 16 hours so far, on 24 December |
 | Any other hardware playing an engine's send | No | |
 | A power cut | No | |
 | Two real networks (ST 2022-7) | No | Inside one computer only |
 | Sample rates other than 48 kHz | No | |
 
-These ran on earlier versions. 0.1.0-beta.5 itself has run in automatic tests.
+These ran on earlier versions. 0.1.0-beta.6 itself has run in automatic tests, and in this one:
+
+**Every route there is.** Five engines on one computer, joined by a virtual network: every input of each to every output of each. 1,600 of 1,600 were right. In 34 disturbances, such as an engine that goes or a network that falters, no output played the wrong device.
 
 ## Systems
 

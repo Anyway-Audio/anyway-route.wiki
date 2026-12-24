@@ -16,12 +16,17 @@ Every Anyway Route computer serves this page on port 8080. Any one shows the who
 
 - **Rows send.** Each device, then each stream, then each channel.
 - **Columns receive.** Each engine, then each output.
+- **The device you are on comes first,** in the rows and in the columns.
 - **Click a square** to route. Click again to remove. The page must say Unlocked.
 - "The matrix moved as you pressed. Nothing changed; press again." means just that: a device came or went at that moment, and the page did not guess.
 - **Focus** shows one device, and what it is connected to.
 - An output plays **one** channel. A second click in a column moves the route. One channel may go to many outputs.
 - Click a small triangle to fold a device. A dot shows that a route is inside.
 - With the keyboard: Tab to a square, then Enter or Space.
+
+### Below the matrix
+
+"2 of 5 computers run an older version" means just that. **Show** lists each computer with its version. The page compares your computers with each other. It asks nothing on the internet.
 
 ### Levels
 

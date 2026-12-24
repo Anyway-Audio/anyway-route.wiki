@@ -25,6 +25,8 @@ All audio devices on a network share one clock. New to that? Read [PTP clocks, s
 | **Pinned primary** | You want this computer to lead, ahead of everything left automatic |
 | **Pinned backup** | It leads when the primary is gone |
 
+**The leader is gone?** Another engine takes over, and the streams between the others play on. This is so from 0.1.0-beta.6. Before, on a network with engines only, they could fall silent for minutes.
+
 A pinned clock first follows the clock that leads now, and takes over once locked. So the time does not jump. Do not pin a computer if you own a real grandmaster.
 
 An engine leads only on a cable. `--no-serve` keeps it from ever leading. An engine that only receives does not lead unless it is pinned.
@@ -80,6 +82,11 @@ The page marks one **Rival**, with a red line. Almost always a firewall is the c
 | Changes not kept | Warn | Started with `--read-only`. Changes go at a restart |
 | Pinned | Info | Started with `--pinned`. Changes are refused on purpose |
 | Same device ID | Warn | Two computers were made from one disk image. [What to do](Troubleshooting#two-computers-show-as-one) |
+| Patch over profile | Fail | More streams, sends or audio than the engine may hold. The alert names what waits. Switch something off, or leave out [`--profile small`](Run-the-engine#small-devices) |
+| Sound given up | Fail | Only with `--watchdog-sound`. The sound card stood still again after 3 new starts. Look at the card |
+| NMOS registry refuses | Warn | Control systems there do not see this engine, or parts of it. The registry's own log says why |
+| Another NMOS system, or its PTP domain | Warn | The plant's settings are of another system than last time, or name another clock domain. Nothing was changed. Was the engine moved? |
+| Slow NMOS heartbeat | Warn | The plant asks for it more than 60 seconds apart. A registry may drop the engine in between |
 | Streams seen full, devices found full | Warn | More than 1024 on the network. The rest are not listed |
 | Keys not announced | Warn | Others may not find this engine. Restart it, and report it |
 

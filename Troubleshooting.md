@@ -50,6 +50,16 @@ Find your symptom.
 5. Is the sender sending silence? Play something you know into it.
 6. A clock alert? See [Clocks and alarms](Clocks-and-alarms).
 
+7. **Did the sending computer get a new address** while it ran? Then its listeners are silent for about 5 minutes or longer, and the alert says "no packets". This is a known fault. A fixed address for that computer avoids it.
+
+## Garbled after a send got more or fewer channels
+
+This was a fault **up to 0.1.0-beta.5**. Update the computers that play it. Two cases are left: the send changed in the first 30 seconds after the listening engine started, or the device lists its streams only the RAVENNA way.
+
+## The others fall silent when one computer is switched off
+
+This was a fault **up to 0.1.0-beta.5**, on a network where only engines keep the time. Update them all.
+
 ## An alert says "address taken" or "unit replaced"
 
 The device of this route is gone, or another one may have its place. "Address taken" is silent, "unit replaced" plays. One press settles it: [Is it still the same device?](Use-the-routing-page#is-it-still-the-same-device)

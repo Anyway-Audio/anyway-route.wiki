@@ -14,8 +14,8 @@ For the Linux sound card also `pipewire-devel clang-devel` (Fedora) or `libpipew
 ## From crates.io
 
 ```
-cargo install anyway-route-cli --version 0.1.0-beta.5 --locked
-cargo install anyway-route-cli --version 0.1.0-beta.5 --locked --features pipewire    # with the Linux sound card
+cargo install anyway-route-cli --version 0.1.0-beta.6 --locked
+cargo install anyway-route-cli --version 0.1.0-beta.6 --locked --features pipewire    # with the Linux sound card
 ```
 
 The program is `~/.cargo/bin/anyway-route`.
@@ -24,7 +24,7 @@ The program is `~/.cargo/bin/anyway-route`.
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-route && cd anyway-route
-git checkout v0.1.0-beta.5
+git checkout v0.1.0-beta.6
 cargo build --release -p anyway-route-cli
 ```
 

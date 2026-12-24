@@ -6,23 +6,19 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 
 ![The routing page: sends down the side, receives along the top](images/routing-matrix.png)
 
-**Newest release: 0.1.0-beta.5.** It is a beta: it works, and it will change.
+**Newest release: 0.1.0-beta.6.** It is a beta: it works, and it will change.
 
-> **New in 0.1.0-beta.5**
+> **New in 0.1.0-beta.6**
 >
-> - **On Linux, sends no longer fall silent for a second.** Please update if a computer sends more than one stream from a sound card. [What it was](Troubleshooting#all-sends-fall-silent-for-a-second-linux).
-> - **A route never plays another device's sound.** If its device is gone and another uses the address, it is silent, and says so. When it is not sure, [one press settles it](Use-the-routing-page#is-it-still-the-same-device).
-> - **The page is faster in large systems,** and shows [live levels](Use-the-routing-page#levels), a tree of the whole system, and the path of one sound.
-> - **Playing takes about half the work** for the computer. Measured on one Linux machine.
-> - **An update leaves a running engine alone,** on Linux. You choose [when it changes over](Install-on-Linux#look-after-it).
-> - **The history says when a sound device stopped for a moment,** and when a stream arrives but does not play.
+> - **When the computer that leads the clock goes, the others play on.** Before, they could fall silent for minutes, on a network with no other clock.
+> - **Change how many channels a send has,** and it is right again within 0.3 seconds. Before, it was garbled for good on the computers that played it.
+> - **The page starts with the device you are on,** and says [who runs an older version](Use-the-routing-page#below-the-matrix).
+> - **NMOS:** a control system can route [single channels](NMOS#what-a-controller-sees), and see [whether each stream works](NMOS#is-it-working).
+> - **Little memory?** Try [`--profile small`](Run-the-engine#small-devices).
 >
-> **When you update:**
+> **Do you come from 0.1.0-beta.3 or older?** Update all your engines together: an old one is 25 ms out of step with a new one. And [take out `MemoryHigh=`](Run-the-engine#memory-limits), if you set it.
 >
-> - **Update all your engines together.** One of 0.1.0-beta.3 or older is 25 ms out of step with one of this version.
-> - **Did you set `MemoryHigh=` for the service?** [Take it out](Run-the-engine#memory-limits). The engine can fall silent for good.
->
-> 0.1.0-beta.4 is on crates.io only. It has no programs to download, and all that it brought is in 0.1.0-beta.5. Everything that changed: [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.5/CHANGELOG.md).
+> Everything that changed, and the known limits: [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.6/CHANGELOG.md). (0.1.0-beta.4 is on crates.io only.)
 
 ## Start here
 
@@ -45,7 +41,7 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 ## Read this before you rely on it
 
 - **There is no login.** Anyone on your network can change the routing. Use it on a network you trust. Anyway Control 0.1.0-beta.8 has [secure control](https://github.com/Anyway-Audio/anyway-control/wiki/Secure-control), but Anyway Route does not use it yet, so no update protects your engines today.
-- **Only one kind of hardware has played its sends:** two Dante AVIO adapters, for a minute. See [Compatibility](Compatibility).
+- **Only one kind of hardware has played its sends:** the Dante AVIO adapter. See [Compatibility](Compatibility).
 - **It does not control Dante devices.** Pointing a Dante receiver at a stream still needs Dante Controller.
 - Windows has an installer to try. It is not supported yet.
 

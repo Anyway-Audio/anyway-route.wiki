@@ -16,7 +16,7 @@ Dante Via, also from Audinate, puts the programs and audio devices of a Mac or W
 RAVENNA, from ALC NetworX, is a technology that makers build into their devices. Those can exchange AES67 streams. Anyway Stream finds RAVENNA sessions. No RAVENNA device has been tried yet.
 
 **Can a Dante device play what Anyway Route sends?**
-Two AVIO adapters in AES67 mode did, for 60 seconds, from a Raspberry Pi 5. That was a development version of 22 December. Versions up to 0.1.0-beta.3 send the sound too late for a Dante device. No other Dante device has been tried.
+Two AVIO adapters in AES67 mode did, for three hours, from a Raspberry Pi 5. No packet was lost on the network. Versions up to 0.1.0-beta.3 send the sound too late for a Dante device. No other Dante device has been tried.
 
 **Must the page stay open?**
 No. The computers do the work. Close it.

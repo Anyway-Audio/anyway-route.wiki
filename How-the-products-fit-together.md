@@ -6,7 +6,7 @@ This page is for every Anyway product. Each does one job, and can be used alone.
 |---|---|---|
 | [Anyway Stream](https://github.com/Anyway-Audio/anyway-stream/wiki) | **The audio.** Sends and receives AES67, keeps time with PTP | 0.1.0-beta.13 |
 | [Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki) | **The control.** AES70: lets a program read and change a device | 0.1.0-beta.12 |
-| [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki) | **The routing.** Puts both to work: a web page, and an engine that remembers | 0.1.0-beta.5 |
+| [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki) | **The routing.** Puts both to work: a web page, and an engine that remembers | 0.1.0-beta.6 |
 | [Anyway Clock](https://github.com/Anyway-Audio/anyway-clock/wiki) | **The time.** Makes a Raspberry Pi the network's clock | None yet |
 | [Anyway Base](https://github.com/Anyway-Audio/anyway-base) | **The shared parts,** for programmers. Nothing to install | 0.1.0-beta.14 |
 
@@ -47,7 +47,7 @@ You do not install Stream or Control to use Route. They are built in.
 
 ## Who depends on whom
 
-- Route is built on Stream and Control. 0.1.0-beta.5 has Stream 0.1.0-beta.13 and Control 0.1.0-beta.11 in it.
+- Route is built on Stream and Control. 0.1.0-beta.6 has Stream 0.1.0-beta.13 and Control 0.1.0-beta.12 in it.
 - Control uses one shared crate, for finding devices.
 - Stream needs neither Control nor Route.
 - Clock sets up and watches linuxptp and chrony. It works with any AES67 network.
