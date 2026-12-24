@@ -1,6 +1,6 @@
 # Try it on Windows (not supported yet)
 
-It has been built and tested on one Windows computer, never on a real audio network. In tests, sending did not work. Install it only to help find what breaks, and tell us in [GitHub issues](https://github.com/Anyway-Audio/anyway-route/issues).
+It has run on one Windows 11 computer. There it sent and received for 30 minutes on a wired network, and lost nothing. **No sound card has been tried:** it sent only silence, and played to none. Install it only to help find what breaks, and tell us in [GitHub issues](https://github.com/Anyway-Audio/anyway-route/issues).
 
 For Windows 10 or 11 on a 64-bit Intel or AMD processor. Set the network to **Private** first (Settings, Network & internet).
 

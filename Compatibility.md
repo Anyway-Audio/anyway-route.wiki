@@ -16,6 +16,7 @@ What Anyway Route has been run with. Each line is what was seen once, on one sma
 | A Dante AVIO, through a Raspberry Pi 5, to two Dante AVIOs | Tested | 3 hours, 10.8 million packets on each line, none lost and no silence. With a test version just before 0.1.0-beta.5. Checked on the network, not at the adapters' outputs |
 | The same with 0.1.0-beta.5, six lines | Tested | 16 hours, 57.6 million packets on each line, none lost and no silence. It goes on. Checked on the network |
 | Any other hardware playing an engine's send | No | |
+| Between a Mac, Windows 11, a Linux laptop and a Raspberry Pi 5 | Tested | 0.1.0-beta.6, all 12 directions at once, 30 minutes by cable: Anyway Route lost nothing. The Mac and Windows sent silence from Route, and a tone from the `anyway` command. No sound card there, and no PTP |
 | A power cut | No | |
 | Two real networks (ST 2022-7) | No | Inside one computer only |
 | Sample rates other than 48 kHz | No | |
@@ -36,7 +37,7 @@ These ran on earlier versions. 0.1.0-beta.6 itself has run in automatic tests, a
 | Homebrew on Linux | Installs. Needs the system's ALSA library to run |
 | Raspberry Pi OS, 64-bit | Runs as a service on a Pi 5 |
 | macOS, Apple silicon | Runs. The package was installed and heard by a person |
-| Windows 11 | Installs and starts on one computer. Never on a real network. Not supported |
+| Windows 11 | Installs, starts, sends and receives on one computer. No sound card tried. Not supported |
 | Intel Mac, 32-bit systems | No ready-made program |
 
 ## Controllers

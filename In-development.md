@@ -16,6 +16,6 @@
 - **Small devices:** more than [`--profile small`](Run-the-engine#small-devices), and a board to try it on.
 - **NMOS:** what a receiver takes (BCP-004).
 - **A written definition of the engine, with a test,** so that anyone's hardware can behave the same.
-- **Windows,** supported and run on a real network.
+- **Windows,** supported, with a sound card.
 
 What is out now: [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/main/CHANGELOG.md). The short plan for every product: [roadmap](https://anyway.audio/roadmap/).
