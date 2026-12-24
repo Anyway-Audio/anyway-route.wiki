@@ -14,7 +14,7 @@ What Anyway Route has been run with. Each line is what was seen once, on one sma
 | Raspberry Pi 5 sending to a Linux laptop | Tested | 58.6 minutes. 3 short dropouts, likely from the test signal's own feed |
 | Restarting the sending engine | Tested | Playing again after 3.4 s |
 | A Dante AVIO, through a Raspberry Pi 5, to two Dante AVIOs | Tested | 3 hours, 10.8 million packets on each line, none lost and no silence. With a test version just before 0.1.0-beta.5. Checked on the network, not at the adapters' outputs |
-| The same with 0.1.0-beta.5, six lines | Running | More than 16 hours so far, on 24 December |
+| The same with 0.1.0-beta.5, six lines | No packet lost in the first 16 hours, no silence; it goes on | Heard on the network, 57.6 million packets on each line |
 | Any other hardware playing an engine's send | No | |
 | A power cut | No | |
 | Two real networks (ST 2022-7) | No | Inside one computer only |
