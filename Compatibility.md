@@ -9,7 +9,7 @@ What Anyway Route has been run with. Each line is what was seen once, on one sma
 | What | Status | Seen |
 |---|---|---|
 | Mac playing a Dante AVIO's stream | Tested | An hour by cable, with one gap of 1.3 s that was never explained. A minute on 6 GHz Wi-Fi |
-| Mac: cables pulled | Tested | Came back by itself, for the sender's cable and its own |
+| Mac: cables pulled | Tested | Came back by itself, for the sender's cable and its own. [More](When-something-fails) |
 | A song through Route's sound card, heard on another computer | Tested | More than once, by ear. Not measured |
 | Raspberry Pi 5 sending to a Linux laptop | Tested | 58.6 minutes. 3 short dropouts, likely from the test signal's own feed |
 | Restarting the sending engine | Tested | Playing again after 3.4 s |

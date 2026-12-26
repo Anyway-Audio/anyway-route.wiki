@@ -51,7 +51,7 @@ Find your symptom.
 6. A clock alert? See [Clocks and alarms](Clocks-and-alarms).
 
 7. **Did the sending computer get a new address** while it ran? Up to 0.1.0-beta.6 its listeners were silent for about 5 minutes or longer, and the alert said "no packets". Fixed in 0.1.0-beta.7: they follow within seconds, if DNS-SD finds the device ID they know it by at the new address.
-8. **A cable pulled for a moment?** Sound is back 0.5 to 1.3 s after the link is back (virtual cables and a switch that forgets, no real cable; beta.7). Beta.6 took up to 16 s. Mac and Windows: a pull under a second can be missed.
+8. **A cable pulled for a moment?** Sound is back 0.5 to 1.3 s after the link is back (virtual cables and a switch that forgets, no real cable; beta.7). Beta.6 took up to 16 s there, and 22 s on a real switch. Beta.7 has not been measured on a real one. Mac and Windows: a pull under a second can be missed.
 9. **An output is red?** See "An output is red", below.
 
 ## An output is red
@@ -72,7 +72,7 @@ Press CANCEL to drop the plan and start again.
 
 ## A spare plays
 
-A device went away for 5 seconds or more, and exactly one other of the same name is now at that address. It plays in its place, marked "(spare)", and an alert says so at once. Nothing moves back by itself when the first one returns. Press "Use the first one" at the alert to give it its routes, or "Accept this unit" to keep the spare. If the other device states a different device ID, it is not played until you press "Play it". That stays so after a restart of the engine. Two devices with a send of one name: the one you picked plays, also after a restart. The other is its backup and takes over, flagged, when the picked one goes or is not heard within 2 s. For 5 minutes from the engine's start it goes back to the picked one when it comes; press "Accept this unit" to keep the other.
+A device went away for 5 seconds or more, and exactly one other of the same name is now at that address. It plays in its place, marked "(spare)", and an alert says so at once. Nothing moves back by itself when the first one returns. Press "Use the first one" at the alert to give it its routes, or "Accept this unit" to keep the spare. The rules behind this: [How Route decides who plays](How-Route-decides-who-plays).
 
 ## Garbled after a send got more or fewer channels
 

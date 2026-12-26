@@ -34,6 +34,7 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 | Hear a Dante device | [Your first route](Your-first-route), then [Dante and other AES67 devices](https://github.com/Anyway-Audio/anyway-stream/wiki/Dante-and-other-AES67-devices) |
 | Understand the clock, and its alarms | [Clocks and alarms](Clocks-and-alarms) |
 | Survive a failed network | [Redundant routes](Redundant-routes) |
+| Know what happens when a cable or a computer goes | [When something fails](When-something-fails) |
 | Open the firewall, set the switch | [Firewalls and switches](https://github.com/Anyway-Audio/anyway-stream/wiki/Firewalls-and-switches) |
 | Watch it with Prometheus | [Monitoring](Monitoring) |
 | Use it in a broadcast plant | [NMOS](NMOS) |

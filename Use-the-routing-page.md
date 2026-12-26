@@ -65,6 +65,8 @@ A route is made with one device. If that device is gone and another uses its add
 
 The outputs stay as they were. If you press nothing, nothing changes. A device that you renamed always needs the press.
 
+The rules behind this: [How Route decides who plays](How-Route-decides-who-plays).
+
 ## Follow one sound
 
 - **Tree:** every send, who receives it, and where it plays. **Problems only** leaves out what is well.

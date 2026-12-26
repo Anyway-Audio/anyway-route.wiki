@@ -25,7 +25,7 @@ All audio devices on a network share one clock. New to that? Read [PTP clocks, s
 | **Pinned primary** | You want this computer to lead, ahead of everything left automatic |
 | **Pinned backup** | It leads when the primary is gone |
 
-**The leader is gone?** Another engine takes over, and the streams between the others play on. This is so from 0.1.0-beta.6. Before, on a network with engines only, they could fall silent for minutes.
+**The leader is gone?** Another engine takes over, and the streams between the others play on. This is so from 0.1.0-beta.6. Before, on a network with engines only, they could fall silent for minutes. [Measured](When-something-fails).
 
 A pinned clock first follows the clock that leads now, and takes over once locked. So the time does not jump. Do not pin a computer if you own a real grandmaster.
 

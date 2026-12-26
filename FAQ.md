@@ -25,7 +25,10 @@ No. The computers do the work. Close it.
 No. Every one stores its own routes and serves the page.
 
 **What if a computer loses power?**
-It is built to come back with its routes when it starts. Restarting an engine has been tested. Cutting the power has not.
+It is built to come back with its routes when it starts. Restarting an engine has been tested. Cutting the power has not. More: [When something fails](When-something-fails).
+
+**How long is the delay?**
+About 50 ms from an input to an output between two computers. Too long for hearing yourself. [Where it comes from](https://github.com/Anyway-Audio/anyway-stream/wiki/Where-the-delay-comes-from).
 
 **Can I use Wi-Fi?**
 To open the page, yes. To listen, yes, with more delay. To send, no.

@@ -13,6 +13,7 @@
 
 - [The routing page](Use-the-routing-page)
   - [Edit and take](Edit-and-take)
+  - [Who plays](How-Route-decides-who-plays)
 - [The sound card](The-sound-card)
 - [Clocks and alarms](Clocks-and-alarms)
 - [Redundant routes](Redundant-routes)
@@ -35,6 +36,8 @@
 
 **Facts**
 
+- [When something fails](When-something-fails)
+- [Delay](https://github.com/Anyway-Audio/anyway-stream/wiki/Where-the-delay-comes-from)
 - [Compatibility](Compatibility)
 - [Standards and departures](Standards-and-departures)
 - [In development](In-development)
