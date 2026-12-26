@@ -21,7 +21,7 @@ AES67 is an open standard: any maker's device can carry audio to any other's. In
 - **Small and self-healing.** Little written to flash, bounded memory, back after any power cut. That is the aim. A power cut has not been tested on hardware yet.
 - **In Rust.** Memory-safe, and with no garbage collector, so nothing stops the audio to tidy up.
 - **Library first.** Each part can be built into other programs.
-- **Say what is not done.** Each repository lists what is not built and what nobody has tested.
+- **Say what is not done.** Each repository lists what is not built and what nobody has tested. [How it is made, and what checks it](How-it-is-made-and-tested).
 
 ## Why the AGPL
 

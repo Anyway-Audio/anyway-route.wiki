@@ -35,6 +35,7 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 | Understand the clock, and its alarms | [Clocks and alarms](Clocks-and-alarms) |
 | Survive a failed network | [Redundant routes](Redundant-routes) |
 | Know what happens when a cable or a computer goes | [When something fails](When-something-fails) |
+| Know what has been wrong with it | [Faults we found](Faults-we-found) |
 | Open the firewall, set the switch | [Firewalls and switches](https://github.com/Anyway-Audio/anyway-stream/wiki/Firewalls-and-switches) |
 | Watch it with Prometheus | [Monitoring](Monitoring) |
 | Use it in a broadcast plant | [NMOS](NMOS) |
@@ -48,6 +49,7 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 - **Only one kind of hardware has played its sends:** the Dante AVIO adapter. See [Compatibility](Compatibility).
 - **It does not control Dante devices.** Pointing a Dante receiver at a stream still needs Dante Controller.
 - Windows has an installer to try. It is not supported yet.
+- **Nearly all of it is written by an AI.** [How it is made, and what checks it](How-it-is-made-and-tested).
 
 ## The family
 

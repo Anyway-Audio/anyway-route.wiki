@@ -30,6 +30,9 @@ It is built to come back with its routes when it starts. Restarting an engine ha
 **How long is the delay?**
 About 50 ms from an input to an output between two computers. Too long for hearing yourself. [Where it comes from](https://github.com/Anyway-Audio/anyway-stream/wiki/Where-the-delay-comes-from).
 
+**Was it written by AI?**
+Nearly all of it. [How it is made, and what checks it](How-it-is-made-and-tested).
+
 **Can I use Wi-Fi?**
 To open the page, yes. To listen, yes, with more delay. To send, no.
 

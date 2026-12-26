@@ -37,6 +37,8 @@
 **Facts**
 
 - [When something fails](When-something-fails)
+- [Faults we found](Faults-we-found)
+- [How it is made and tested](How-it-is-made-and-tested)
 - [Delay](https://github.com/Anyway-Audio/anyway-stream/wiki/Where-the-delay-comes-from)
 - [Compatibility](Compatibility)
 - [Standards and departures](Standards-and-departures)
