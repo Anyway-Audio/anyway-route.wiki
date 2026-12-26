@@ -4,12 +4,12 @@ Every Anyway Route computer serves this page on port 8080. Any one shows the who
 
 ![The matrix, clocks, alerts and events](images/routing-matrix.png)
 
-(The pictures on this page show 0.1.0-beta.3. The squares mean the same today. Tabs, levels and the lock came with 0.1.0-beta.5.)
+(The picture shows 0.1.0-beta.3. The squares mean the same today. The lock, EDIT and TAKE came with 0.1.0-beta.7.)
 
 ## The top of the page
 
 - **The name of the computer that serves the page,** with one sign. A dot: every device answers. A cross: one does not. Press it for the list.
-- **Locked or Unlocked.** Locked, a press only looks. Unlocked, a press routes. A phone starts Locked, a computer Unlocked.
+- **The lock button:** LOCKED, EDIT or DIRECT. Every page opens LOCKED. See [Edit and take](Edit-and-take).
 - **Four tabs:** Matrix, Tree, Clocks, Alerts.
 
 ## The matrix
@@ -17,7 +17,9 @@ Every Anyway Route computer serves this page on port 8080. Any one shows the who
 - **Rows send.** Each device, then each stream, then each channel.
 - **Columns receive.** Each engine, then each output.
 - **The device you are on comes first,** in the rows and in the columns.
-- **Click a square** to route. Click again to remove. The page must say Unlocked.
+- **Columns for every sound output of a computer.** Beside App stand Speakers, the output the computer uses, and behind one narrow column all other outputs, each with its channels. A red column is an output that is pulled out. See [The sound card](The-sound-card#sound-outputs).
+- **A planned square** is half filled (will come on) or crossed (will go off).
+- **Press a square** to plan a route, press again to drop it. Then press TAKE. In DIRECT a press acts at once. See [Edit and take](Edit-and-take).
 - "The matrix moved as you pressed. Nothing changed; press again." means just that: a device came or went at that moment, and the page did not guess.
 - **Focus** shows one device, and what it is connected to.
 - An output plays **one** channel. A second click in a column moves the route. One channel may go to many outputs.
@@ -53,7 +55,7 @@ Hold the pointer over a square for the reason.
 
 ## Is it still the same device?
 
-A route is made with one device. If that device is gone and another uses its address, the route is silent. When the engine is not sure, it asks. The question is in the alert, on the engine's page and where you follow the sound. Set the page to **Unlocked**, then press:
+A route is made with one device. If that device is gone and another uses its address, the route is silent. When the engine is not sure, it asks. The question is in the alert, on the engine's page and where you follow the sound. Set the page to **EDIT** or **DIRECT**, then press (the buttons are not shown while LOCKED):
 
 | Button | Press it when |
 |---|---|
@@ -66,7 +68,7 @@ The outputs stay as they were. If you press nothing, nothing changes. A device t
 ## Follow one sound
 
 - **Tree:** every send, who receives it, and where it plays. **Problems only** leaves out what is well.
-- **The path of one sound:** set the page to Locked and press a square, or press a channel's name. The first step that fails is red.
+- **The path of one sound:** leave the page LOCKED and press a square, or press a channel's name. The first step that fails is red.
 
 ## Open an engine
 

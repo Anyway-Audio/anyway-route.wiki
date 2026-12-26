@@ -6,7 +6,7 @@ For Windows 10 or 11 on a 64-bit Intel or AMD processor. Set the network to **Pr
 
 ## With the installer
 
-1. From the [newest release](https://github.com/Anyway-Audio/anyway-route/releases), download `anyway-route-0.1.0-beta.6-x86_64-pc-windows-msvc.msi`.
+1. From the [newest release](https://github.com/Anyway-Audio/anyway-route/releases), download `anyway-route-0.1.0-beta.7-x86_64-pc-windows-msvc.msi`.
 2. Open it. It is not signed, so Windows warns: **More info**, **Run anyway**, then **Yes**.
 
 It starts at each sign-in, opens the firewall on private networks, and adds **Anyway Route** to the Start menu. That entry opens the page.

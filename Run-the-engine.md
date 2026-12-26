@@ -26,7 +26,7 @@ systemctl --user restart anyway-route
 | `--device "USB"` | Play on this sound output, by part of its name |
 | `--input-device "USB"` | Send from this sound input |
 | `--card virtual`, `device`, `null` | See [The sound card](The-sound-card) |
-| `--no-speakers` | Linux: do not also play the card's outputs on the speakers |
+| `--no-speakers` | Leave out all of the computer's own sound outputs (every system). See [The sound card](The-sound-card#sound-outputs) |
 | `--name "Studio"` | The engine's name, for a new patch |
 | `--domain 0` | The PTP domain, 0 to 127 |
 | `--no-serve` | Never lead the clock |

@@ -56,7 +56,7 @@ This computer, its subnet, and networks you add with `--nmos-allow 198.51.100.0/
   | Status, receivers and senders (BCP-008-01-01, -02-01) | 98, 94 | 0 |
   | The control protocol (IS-12-01) | 98 | 26 |
 
-  The 26 fail because a control system cannot set labels here. [The record](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.6/docs/hardware-test-results.md) says why, for each.
+  The 26 fail because a control system cannot set labels here. [The record](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.7/docs/hardware-test-results.md) says why, for each.
 - Sony's open-source `nmos-cpp` registry.
 - No commercial controller yet.
 
@@ -64,6 +64,6 @@ This computer, its subnet, and networks you add with `--nmos-allow 198.51.100.0/
 
 Logins and encryption (IS-10, BCP-003), receiver capabilities (BCP-004-01), and a registry found by unicast DNS. There is no registry in Anyway Route. One to try is [in Anyway Control](https://github.com/Anyway-Audio/anyway-control/wiki/NMOS-in-your-program#try-the-registry).
 
-**Our answers, requirement by requirement:** [the statement](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.6/docs/conformance/nmos.md) for 0.1.0-beta.6. 64 yes, 24 partly, 15 no. They are our own: nobody outside has checked them.
+**Our answers, requirement by requirement:** [the statement](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.7/docs/conformance/nmos.md) for 0.1.0-beta.7. 64 yes, 24 partly, 15 no. They are our own: nobody outside has checked them.
 
 The detail: [docs/nmos.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/nmos.md).

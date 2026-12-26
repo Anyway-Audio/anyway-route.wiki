@@ -36,5 +36,6 @@ Pull one cable while it plays. You should hear nothing, and the history says `pa
 - The two paths may differ by up to 10 ms.
 - `path 2 down: what it brings disagrees with path 1` means the second address carries another stream.
 - The clock runs on the first network only.
+- When one of two paths goes there is no click. A stream timed from its own packets (no PTP) keeps its pitch when a path is lost or comes back (from 0.1.0-beta.7). The lost path is back by itself when it returns.
 - NMOS can set the second path, from 0.1.0-beta.5. It must be the same stream's.
 - The engine takes a second path only from a sender whose packets are those of the first.

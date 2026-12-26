@@ -8,14 +8,14 @@ Connect the Mac to the audio network by cable. A USB or Thunderbolt adapter is f
 
 | Way | You get |
 |---|---|
-| **The installer package** | The program **and** the Anyway Card, a sound device every program can use. What is routed to this Mac goes to the card, **not to the speakers** |
+| **The installer package** | The program **and** the Anyway Card, a sound device every program can use. What is routed to this Mac goes to the card. To hear it on the speakers, route it to Speakers in the grid (new in 0.1.0-beta.7, not yet heard on a real Mac) |
 | **Homebrew** or **the install line** | The program only. It plays on the Mac's own sound output |
 
 Use one of them, not two.
 
 ### The installer package
 
-Download `anyway-route-0.1.0-beta.6-aarch64-apple-darwin.pkg` from the [releases page](https://github.com/Anyway-Audio/anyway-route/releases) and open it. It is signed and notarized by Apple. All sound stops for a moment while it installs, because Core Audio restarts.
+Download `anyway-route-0.1.0-beta.7-aarch64-apple-darwin.pkg` from the [releases page](https://github.com/Anyway-Audio/anyway-route/releases) and open it. It is signed and notarized by Apple. All sound stops for a moment while it installs, because Core Audio restarts.
 
 ### Homebrew
 

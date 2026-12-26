@@ -12,6 +12,7 @@
 **Use it**
 
 - [The routing page](Use-the-routing-page)
+  - [Edit and take](Edit-and-take)
 - [The sound card](The-sound-card)
 - [Clocks and alarms](Clocks-and-alarms)
 - [Redundant routes](Redundant-routes)

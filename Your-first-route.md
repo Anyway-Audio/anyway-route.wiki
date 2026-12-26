@@ -26,9 +26,9 @@ A stream can take up to a minute to appear.
 
 ## 3. Click where they meet
 
-The page must say **Unlocked** at the top. If it says Locked, press the word: a phone always starts Locked.
+Press the lock button at the top right: it reads **EDIT**. (Every page starts LOCKED. [Edit and take](Edit-and-take).)
 
-Click the square where channel 1 of the stream meets output 1 of the computer you want to hear it on. Do the same for channel 2 and output 2.
+Press the square where channel 1 of the stream meets output 1 of the computer you want to hear it on. Do the same for channel 2 and output 2. Half squares are planned: nothing plays yet. Press **TAKE 2**.
 
 A solid black square plays. Red means routed but not well: hold the pointer over it to see why.
 
@@ -40,7 +40,7 @@ On a phone there is a list instead of a grid. Pick a channel beside each output.
 
 Within a second or two it plays.
 
-**On a Mac installed with the package**, the sound goes to the Anyway Card, not to the speakers. See [The sound card](The-sound-card#mac).
+**On a Mac installed with the package**, the sound goes to the Anyway Card. To hear it on the speakers, route it to Speakers. See [The sound card](The-sound-card#mac).
 
 Now try to break it:
 

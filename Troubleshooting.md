@@ -44,13 +44,35 @@ Find your symptom.
 ## Routed, but silent
 
 1. Hold the pointer over the square. It says why.
-2. **Mac with the package:** sound goes to the Anyway Card, not to the speakers. See [The sound card](The-sound-card#mac).
+2. **Mac with the package:** route the stream to Speakers in the grid to hear it there. See [The sound card](The-sound-card#mac).
 3. **Raspberry Pi OS Lite, installed with the install line:** it has no sound card unless you add `--card device`. See [Raspberry Pi](Install-on-a-Raspberry-Pi#3-install).
 4. Check the volume, and that the right output is used. `anyway-route devices` lists them, `--device` picks one.
 5. Is the sender sending silence? Play something you know into it.
 6. A clock alert? See [Clocks and alarms](Clocks-and-alarms).
 
-7. **Did the sending computer get a new address** while it ran? Then its listeners are silent for about 5 minutes or longer, and the alert says "no packets". This is a known fault. A fixed address for that computer avoids it.
+7. **Did the sending computer get a new address** while it ran? Up to 0.1.0-beta.6 its listeners were silent for about 5 minutes or longer, and the alert said "no packets". Fixed in 0.1.0-beta.7: they follow within seconds, if DNS-SD finds the device ID they know it by at the new address.
+8. **A cable pulled for a moment?** Sound is back 0.5 to 1.3 s after the link is back (virtual cables and a switch that forgets, no real cable; beta.7). Beta.6 took up to 16 s. Mac and Windows: a pull under a second can be missed.
+9. **An output is red?** See "An output is red", below.
+
+## An output is red
+
+That sound output is pulled out, or failed. Nothing plays on another one in its place, on purpose. Plug it in again and it plays by itself. Or press "Use" at the alert with the name of another output, to send what was routed there on. If the card came back with fewer channels, only the channels it no longer has are red. Hold the pointer over the square: it says why.
+
+## TAKE is grey
+
+The red line next to it says why. The words the page uses:
+- "Not connected: TAKE waits": the page's own link to the engine is lost. Your edits stay, and a reload keeps them.
+- "Front fill amp is not reachable": a device or send you planned for does not answer. After 10 seconds the edit leaves the count. "... is being read": a device is not read yet after a reload.
+- "The last TAKE waits for Front fill amp": the take before has not been answered yet.
+- "The list has just changed": a short rest after the list changed. It clears by itself.
+
+Press CANCEL to drop the plan and start again.
+
+"No answer: maybe made. Look before you press again." means the link went just as a change was on its way. Look at the grid before you press again.
+
+## A spare plays
+
+A device went away for 5 seconds or more, and exactly one other of the same name is now at that address. It plays in its place, marked "(spare)", and an alert says so at once. Nothing moves back by itself when the first one returns. Press "Use the first one" at the alert to give it its routes, or "Accept this unit" to keep the spare. If the other device states a different device ID, it is not played until you press "Play it". That stays so after a restart of the engine. Two devices with a send of one name: the one you picked plays, also after a restart. The other is its backup and takes over, flagged, when the picked one goes or is not heard within 2 s. For 5 minutes from the engine's start it goes back to the picked one when it comes; press "Accept this unit" to keep the other.
 
 ## Garbled after a send got more or fewer channels
 
@@ -62,7 +84,7 @@ This was a fault **up to 0.1.0-beta.5**, on a network where only engines keep th
 
 ## An alert says "address taken" or "unit replaced"
 
-The device of this route is gone, or another one may have its place. "Address taken" is silent, "unit replaced" plays. One press settles it: [Is it still the same device?](Use-the-routing-page#is-it-still-the-same-device)
+The device of this route is gone, or another one may have its place. "Address taken" is silent, "unit replaced" plays. From 0.1.0-beta.7 "unit replaced" comes with the spare's first sound. One press settles it: [Is it still the same device?](Use-the-routing-page#is-it-still-the-same-device)
 
 ## Two computers show as one
 

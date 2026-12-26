@@ -88,7 +88,8 @@ If both are damaged, it starts empty and keeps them for you. Put your backup in 
 | 3 | Nothing below applies | 0.1.0-alpha.2 and later |
 | 4 | The engine has a sound card (`virtual` or `null`) | 0.1.0-alpha.3 and later |
 | 5 | The engine has a location | 0.1.0-beta.3 and later |
+| 6 | The engine knows its computer's sound outputs | 0.1.0-beta.7 and later |
 
-An older program does not read a newer file. It starts empty and leaves the file alone. The engine keeps the last file of each older version beside it: `patch.toml.v3`, `patch.toml.v4`. Stop the engine and copy that one over `patch.toml`. What changed since is lost.
+An older program does not read a newer file. It starts empty and leaves the file alone. The engine keeps the last file of each older version beside it: `patch.toml.v3`, `.v4` or `.v5`. Stop the engine and copy that one over `patch.toml`. What changed since is lost.
 
-The format of versions 2, 3 and 4 is frozen.
+The format of versions 2, 3, 4 and 5 is frozen.

@@ -19,8 +19,9 @@ You have the card if you installed `anyway-route-desktop`, or used the install l
 | **Output: Anyway Route (studio): to network** | Send. Choose it in a program, or in the sound settings |
 | **Input: Anyway Route (studio): from network** | Record what is routed to this computer |
 
-- **You also hear it on the speakers.** The first two outputs play on your normal sound output too. To stop that, add `--no-speakers`.
-- **To hear it on another output,** make that one the default output. The sound follows.
+- **App 1 and 2 are not heard on the speakers by themselves any more.** Route them to Speakers in the grid. At the update, a route on Speakers 1 and 2 is made once for each route on App 1 and 2, so you hear what you heard.
+- **`--no-speakers`** leaves out all of the computer's own sound outputs, on every system. Start this version once with it before you take it out of an older setup.
+- **Do not move Route's stream** to another output in the sound settings. It is taken back. Route to the other output in its own columns.
 - It never becomes your default device by itself.
 - It needs PipeWire 0.3.49 or later. Playing on the speakers too needs 0.3.64.
 
@@ -38,7 +39,23 @@ The installer package adds a device named **Anyway Card** and uses it.
 
 - **To send:** choose *Anyway Card* as the output, in the system or in a program.
 - **To record:** choose *Anyway Card* as the input.
-- **To hear a route on the speakers:** the card does not play there. Install with Homebrew or the install line instead, which play on the Mac's own output.
+- **To hear a route on the speakers:** route it to Speakers in the grid. This is new in 0.1.0-beta.7. The Mac's whole test suite passed; no sound was heard on a real Mac.
+
+## Sound outputs
+
+![A pulled output, Example USB, is red](images/outputs-gone.png)
+
+Every sound output of the computer is a column group in the grid: **Speakers** (the output the computer uses), and the others behind one narrow column.
+
+- Speakers follow the output you pick in your sound settings. When theirs is pulled out, they stay with it and go red, whatever the system uses next, also if the engine starts again. Press "Use" with an output's name at the alert to send them on.
+- A pulled output is silent and red, and the alert says "silent: Example USB is not here". Nothing plays on another in its place. It plays again when it is back.
+- If it comes back with fewer channels, the alert says so and what is routed to the others is red.
+- On Linux, another profile of the same card (analog or HDMI) picked in the sound settings is followed. An HDMI cable pulled out of it is not, and nor are headphones. Not tried with a real cable.
+- Not heard on a real Mac or Windows computer, and no card with several outputs was tried.
+
+![The same output plugged in](images/outputs-open.png)
+
+![The alert "silent: Speakers: Laptop is not here", with USE TELEVISION](images/outputs-alert.png)
 
 ## How many channels?
 

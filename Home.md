@@ -6,19 +6,21 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 
 ![The routing page: sends down the side, receives along the top](images/routing-matrix.png)
 
-**Newest release: 0.1.0-beta.6.** It is a beta: it works, and it will change.
+**Newest release: 0.1.0-beta.7.** It is a beta: it works, and it will change.
 
-> **New in 0.1.0-beta.6**
+> **New in 0.1.0-beta.7**
 >
-> - **When the computer that leads the clock goes, the others play on.** Before, they could fall silent for minutes, on a network with no other clock.
-> - **Change how many channels a send has,** and it is right again within 0.3 seconds. Before, it was garbled for good on the computers that played it.
-> - **The page starts with the device you are on,** and says [who runs an older version](Use-the-routing-page#below-the-matrix).
-> - **NMOS:** a control system can route [single channels](NMOS#what-a-controller-sees), and see [whether each stream works](NMOS#is-it-working).
-> - **Little memory?** Try [`--profile small`](Run-the-engine#small-devices).
+> - **Plan your routes, then press TAKE** to change them all at once. Every page opens LOCKED. [Edit and take](Edit-and-take).
+> - **Every sound output of a computer is in the grid:** its Speakers, and each other one. A pulled one is silent and red, and nothing plays in its place. [Sound outputs](The-sound-card#sound-outputs). Not heard yet on a real Mac or Windows computer.
+> - **The right device plays, or it is said.** Of two sends of one name the picked one plays; a [spare plays](Troubleshooting#a-spare-plays) and says so.
+> - **A send that loses channels plays on** with those that are left.
+> - **A device whose address changes** is followed within seconds, where its receivers were silent for 5 minutes. A cable out for a moment costs about a second.
+>
+> **Before you update:** update all computers together. Every page opens LOCKED, the desktop too. On Linux with `--no-speakers`, [start this version once with it](The-sound-card#linux) before you take it out. The patch file becomes version 6 once a computer's sound outputs are known, and an older Anyway Route refuses it: the file as it was is kept beside it ([going back](Write-a-patch-file#going-back-to-an-older-version)).
 >
 > **Do you come from 0.1.0-beta.3 or older?** Update all your engines together: an old one is 25 ms out of step with a new one. And [take out `MemoryHigh=`](Run-the-engine#memory-limits), if you set it.
 >
-> Everything that changed, and the known limits: [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.6/CHANGELOG.md). (0.1.0-beta.4 is on crates.io only.)
+> Everything that changed, and the known limits: [CHANGELOG](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.7/CHANGELOG.md). (0.1.0-beta.4 is on crates.io only.)
 
 ## Start here
 
@@ -27,6 +29,7 @@ It works with AES67 streams, including those of Dante devices in AES67 mode.
 | Install it | [Getting started](Getting-started) |
 | Make a route and hear it | [Your first route](Your-first-route) |
 | Learn the whole page | [Use the routing page](Use-the-routing-page) |
+| Plan routes, then take them at once | [Edit and take](Edit-and-take) |
 | Send what programs play | [The sound card](The-sound-card) |
 | Hear a Dante device | [Your first route](Your-first-route), then [Dante and other AES67 devices](https://github.com/Anyway-Audio/anyway-stream/wiki/Dante-and-other-AES67-devices) |
 | Understand the clock, and its alarms | [Clocks and alarms](Clocks-and-alarms) |

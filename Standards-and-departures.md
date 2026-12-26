@@ -22,6 +22,6 @@ Anyway Route is built on Anyway Stream and Anyway Control, so most of the answer
 | ST 2022-7 | Receives class A. Does not send twice |
 | AES70 | Two classes of its own beside the standard ones. Their numbers may change before 1.0 |
 
-**NMOS, requirement by requirement:** [the statement](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.6/docs/conformance/nmos.md) for 0.1.0-beta.6. 64 yes, 24 partly, 15 no, each with its evidence.
+**NMOS, requirement by requirement:** [the statement](https://github.com/Anyway-Audio/anyway-route/blob/v0.1.0-beta.7/docs/conformance/nmos.md) for 0.1.0-beta.7. 64 yes, 24 partly, 15 no, each with its evidence.
 
 What the AMWA tool said, test by test: [docs/hardware-test-results.md](https://github.com/Anyway-Audio/anyway-route/blob/main/docs/hardware-test-results.md).
